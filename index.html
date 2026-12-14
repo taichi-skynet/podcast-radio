@@ -92,7 +92,14 @@
   .grille i { display: block; height: 5px; border-radius: 3px; background: linear-gradient(180deg, #d9d6cc, #a9a499); box-shadow: inset 0 1px 1px rgba(255,255,255,.8), 0 1px 1px rgba(40,50,42,.3); }
   .feet { display: flex; justify-content: space-between; padding: 8px 26px 0; }
   .feet i { width: 44px; height: 9px; border-radius: 0 0 8px 8px; background: linear-gradient(180deg, #8a6c3c, #6d5527); display: block; }
-  h2.list-title { width: min(430px, 100%); font-size: 13px; letter-spacing: .2em; color: #cbbd93; margin: 22px 4px 8px; font-weight: 700; }
+  .list-head { width: min(430px, 100%); display: flex; align-items: center; justify-content: space-between; margin: 22px 4px 8px; padding: 0 4px; }
+  h2.list-title { font-size: 13px; letter-spacing: .2em; color: #cbbd93; margin: 0; font-weight: 700; }
+  .reload-btn {
+    border: 1px solid rgba(255,240,200,.3); background: rgba(255,252,240,.08); color: #f2ead8;
+    border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer; font: inherit;
+  }
+  .reload-btn:active { transform: scale(.96); }
+  .reload-btn:disabled { opacity: .55; }
   .list { width: min(430px, 100%); display: flex; flex-direction: column; gap: 8px; }
   .ep {
     display: flex; gap: 10px; align-items: center; text-align: left; width: 100%;
@@ -148,7 +155,10 @@
     <div class="feet"><i></i><i></i></div>
   </div>
 
-  <h2 class="list-title">エピソード</h2>
+  <div class="list-head">
+    <h2 class="list-title">エピソード</h2>
+    <button class="reload-btn" id="reloadBtn">⟳ 最新を読み込む</button>
+  </div>
   <div class="list" id="list"></div>
   <p class="note">Safariのタブで開いたまま再生すると、画面ロックやアプリ切り替えでも再生が続き、ロック画面からも操作できます。ホーム画面に追加したショートカットでは、iOSのバージョンによって止まることがあります。その場合はSafariで開き直してください。再生位置はこの端末に保存され、続きから再生できます。</p>
 
@@ -273,14 +283,34 @@
       ms.setActionHandler('nexttrack', function(){ if (current + 1 < episodes.length) select(current + 1, true); });
     } catch(e) {}
   }
-  fetch('episodes.json', { cache: 'no-cache' })
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      episodes = data.episodes || [];
-      renderList();
-      if (episodes.length) { current = 0; var ep = episodes[0]; audio.src = ep.file; updateDial(); current = 0; }
-    })
-    .catch(function(){ $('nowTitle').textContent = 'エピソード一覧を読み込めませんでした'; });
+  function loadEpisodes(manual){
+    var btn = $('reloadBtn');
+    if (manual) { btn.disabled = true; btn.textContent = '読み込み中…'; }
+    return fetch('episodes.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        var before = episodes.length ? episodes[0].slug : null;
+        var curSlug = current >= 0 && episodes[current] ? episodes[current].slug : null;
+        episodes = data.episodes || [];
+        if (curSlug) {
+          var idx = episodes.findIndex(function(e){ return e.slug === curSlug; });
+          current = idx >= 0 ? idx : current;
+        } else if (episodes.length) {
+          current = 0; audio.src = episodes[0].file;
+        }
+        updateDial(); renderList();
+        if (manual) {
+          btn.textContent = (before && episodes.length && episodes[0].slug !== before) ? '新しい回を追加しました' : '最新です（' + episodes.length + '件）';
+          setTimeout(function(){ btn.textContent = '⟳ 最新を読み込む'; btn.disabled = false; }, 2200);
+        }
+      })
+      .catch(function(){
+        if (manual) { btn.textContent = '読み込めませんでした'; setTimeout(function(){ btn.textContent = '⟳ 最新を読み込む'; btn.disabled = false; }, 2200); }
+        else $('nowTitle').textContent = 'エピソード一覧を読み込めませんでした';
+      });
+  }
+  $('reloadBtn').addEventListener('click', function(){ loadEpisodes(true); });
+  loadEpisodes(false);
 })();
 </script>
 </body>
