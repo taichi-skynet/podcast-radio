@@ -1,6 +1,14 @@
 {
- "generatedAt": "2026-12-19T07:11:55.909695+09:00",
+ "generatedAt": "2026-12-19T12:29:09.815256+09:00",
  "episodes": [
+  {
+   "slug": "daily-niche-deep-dive1219nand-4d0f36be-2026-12-19",
+   "title": "Daily Niche Deep Dive（12月19日）NANDフラッシュメモリと量子トンネル効果",
+   "date": "2026-12-19",
+   "dateLabel": "12/19",
+   "duration": 463,
+   "file": "audio/daily-niche-deep-dive1219nand-4d0f36be-2026-12-19.mp3"
+  },
   {
    "slug": "20261219-duet-2026-12-19",
    "title": "ニュースポッドキャスト（12月19日） Duet版",
