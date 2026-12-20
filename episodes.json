@@ -1,6 +1,22 @@
 {
- "generatedAt": "2026-12-20T12:29:48.474023+09:00",
+ "generatedAt": "2026-12-21T06:43:11.970484+09:00",
  "episodes": [
+  {
+   "slug": "20261221-duet-2026-12-21",
+   "title": "ニュースポッドキャスト（12月21日） Duet版",
+   "date": "2026-12-21",
+   "dateLabel": "12/21",
+   "duration": 1344,
+   "file": "audio/20261221-duet-2026-12-21.mp3"
+  },
+  {
+   "slug": "20261221-3a57e460-2026-12-20",
+   "title": "モーニング・デイリー・ブリーフィング（2026年12月21日）",
+   "date": "2026-12-20",
+   "dateLabel": "12/20",
+   "duration": 773,
+   "file": "audio/20261221-3a57e460-2026-12-20.mp3"
+  },
   {
    "slug": "daily-niche-deep-dive1220newton-messagepadarm-16a65743-2026-12-20",
    "title": "Daily Niche Deep Dive（12月20日）Newton MessagePadとARM誕生",
@@ -224,22 +240,6 @@
    "dateLabel": "12/08",
    "duration": 837,
    "file": "audio/2026129-15342ef1-2026-12-08.mp3"
-  },
-  {
-   "slug": "2026128-30714c04-2026-12-08",
-   "title": "朝のニュースまとめ 2026年12月8日分",
-   "date": "2026-12-08",
-   "dateLabel": "12/08",
-   "duration": 700,
-   "file": "audio/2026128-30714c04-2026-12-08.mp3"
-  },
-  {
-   "slug": "2026127-gemini-268fe87e-2026-12-08",
-   "title": "朝のニュースまとめ 2026年12月7日分 Gemini版",
-   "date": "2026-12-08",
-   "dateLabel": "12/08",
-   "duration": 649,
-   "file": "audio/2026127-gemini-268fe87e-2026-12-08.mp3"
   }
  ]
 }
