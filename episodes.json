@@ -1,6 +1,14 @@
 {
- "generatedAt": "2026-12-21T07:12:08.354705+09:00",
+ "generatedAt": "2026-12-21T12:28:59.880339+09:00",
  "episodes": [
+  {
+   "slug": "daily-niche-deep-dive1221crdt-7169ad55-2026-12-21",
+   "title": "Daily Niche Deep Dive（12月21日）CRDTとローカルファースト",
+   "date": "2026-12-21",
+   "dateLabel": "12/21",
+   "duration": 477,
+   "file": "audio/daily-niche-deep-dive1221crdt-7169ad55-2026-12-21.mp3"
+  },
   {
    "slug": "20261221-duet-2026-12-21",
    "title": "ニュースポッドキャスト（12月21日） Duet版",
@@ -232,14 +240,6 @@
    "dateLabel": "12/09",
    "duration": 974,
    "file": "audio/20261210-119c96ae-2026-12-09.mp3"
-  },
-  {
-   "slug": "2026129-1e266a22-2026-12-09",
-   "title": "朝のニュースまとめ 2026年12月9日分",
-   "date": "2026-12-09",
-   "dateLabel": "12/09",
-   "duration": 474,
-   "file": "audio/2026129-1e266a22-2026-12-09.mp3"
   }
  ]
 }
