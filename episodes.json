@@ -1,6 +1,14 @@
 {
- "generatedAt": "2026-12-24T03:27:38.751117+09:00",
+ "generatedAt": "2026-12-24T05:03:42.019376+09:00",
  "episodes": [
+  {
+   "slug": "1224daily-niche-deep-dive-158llmgem-19aaebaa-2026-12-23",
+   "title": "[12月24日]Daily Niche Deep Dive 1.58ビットLLM【Gem】",
+   "date": "2026-12-23",
+   "dateLabel": "12/23",
+   "duration": 521,
+   "file": "audio/1224daily-niche-deep-dive-158llmgem-19aaebaa-2026-12-23.mp3"
+  },
   {
    "slug": "20261223-duet-2026-12-23",
    "title": "[12月23日]ニュースポッドキャスト Duet版【Due】",
@@ -232,14 +240,6 @@
    "dateLabel": "12/15",
    "duration": 661,
    "file": "audio/20261215-dda55512-2026-12-15.mp3"
-  },
-  {
-   "slug": "20261215-duet-2026-12-15",
-   "title": "[12月15日]ニュースポッドキャスト Duet版【Due】",
-   "date": "2026-12-15",
-   "dateLabel": "12/15",
-   "duration": 1129,
-   "file": "audio/20261215-duet-2026-12-15.mp3"
   }
  ]
 }
