@@ -1,6 +1,30 @@
 {
- "generatedAt": "2026-12-25T05:02:07.242727+09:00",
+ "generatedAt": "2026-12-25T06:43:24.253014+09:00",
  "episodes": [
+  {
+   "slug": "20261225-duet-2026-12-25",
+   "title": "[12月25日]ニュースポッドキャスト Duet版【Due】",
+   "date": "2026-12-25",
+   "dateLabel": "12/25",
+   "duration": 1253,
+   "file": "audio/20261225-duet-2026-12-25.mp3"
+  },
+  {
+   "slug": "1225-4b690fe8-2026-12-24",
+   "title": "[12月25日]朝のニュースまとめ【タチコマ】",
+   "date": "2026-12-24",
+   "dateLabel": "12/24",
+   "duration": 606,
+   "file": "audio/1225-4b690fe8-2026-12-24.mp3"
+  },
+  {
+   "slug": "1225gem-507640be-2026-12-24",
+   "title": "[12月25日]モーニング・デイリー・ブリーフィング【Gem】",
+   "date": "2026-12-24",
+   "dateLabel": "12/24",
+   "duration": 795,
+   "file": "audio/1225gem-507640be-2026-12-24.mp3"
+  },
   {
    "slug": "1225daily-niche-deep-dive-2997fpsgem-a79b092c-2026-12-24",
    "title": "[12月25日]Daily Niche Deep Dive 29.97fpsの謎【Gem】",
@@ -216,30 +240,6 @@
    "dateLabel": "12/18",
    "duration": 433,
    "file": "audio/daily-niche-deep-dive1217mac-d321d357-2026-12-18.mp3"
-  },
-  {
-   "slug": "20261218-duet-2026-12-18",
-   "title": "[12月18日]ニュースポッドキャスト Duet版【Due】",
-   "date": "2026-12-18",
-   "dateLabel": "12/18",
-   "duration": 1112,
-   "file": "audio/20261218-duet-2026-12-18.mp3"
-  },
-  {
-   "slug": "20261218-34384610-2026-12-17",
-   "title": "[12月18日]モーニング・デイリー・ブリーフィング【Gem】",
-   "date": "2026-12-17",
-   "dateLabel": "12/17",
-   "duration": 708,
-   "file": "audio/20261218-34384610-2026-12-17.mp3"
-  },
-  {
-   "slug": "20261217-4e6588b6-2026-12-17",
-   "title": "[12月18日]朝のニュースまとめ【タチコマ】",
-   "date": "2026-12-17",
-   "dateLabel": "12/17",
-   "duration": 645,
-   "file": "audio/20261217-4e6588b6-2026-12-17.mp3"
   }
  ]
 }
