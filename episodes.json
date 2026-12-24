@@ -1,6 +1,14 @@
 {
- "generatedAt": "2026-12-25T03:27:36.915404+09:00",
+ "generatedAt": "2026-12-25T05:02:07.242727+09:00",
  "episodes": [
+  {
+   "slug": "1225daily-niche-deep-dive-2997fpsgem-a79b092c-2026-12-24",
+   "title": "[12月25日]Daily Niche Deep Dive 29.97fpsの謎【Gem】",
+   "date": "2026-12-24",
+   "dateLabel": "12/24",
+   "duration": 552,
+   "file": "audio/1225daily-niche-deep-dive-2997fpsgem-a79b092c-2026-12-24.mp3"
+  },
   {
    "slug": "20261224-duet-2026-12-24",
    "title": "[12月24日]ニュースポッドキャスト Duet版【Due】",
@@ -232,14 +240,6 @@
    "dateLabel": "12/17",
    "duration": 645,
    "file": "audio/20261217-4e6588b6-2026-12-17.mp3"
-  },
-  {
-   "slug": "20261217-duet-2026-12-17",
-   "title": "[12月17日]ニュースポッドキャスト Duet版【Due】",
-   "date": "2026-12-17",
-   "dateLabel": "12/17",
-   "duration": 1131,
-   "file": "audio/20261217-duet-2026-12-17.mp3"
   }
  ]
 }
