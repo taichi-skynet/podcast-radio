@@ -82,11 +82,11 @@
   .screw-tr { top: 6px; right: 6px; transform: rotate(103deg); }
   .screw-bl { bottom: 6px; left: 6px; transform: rotate(67deg); }
   .screw-br { bottom: 6px; right: 6px; transform: rotate(148deg); }
-  .brand { text-align: center; color: #6d5a33; letter-spacing: .35em; font-size: 11px; font-weight: 900; }
-  .model { text-align: center; color: #7a766a; font-size: 10px; letter-spacing: .18em; margin-top: 2px; font-weight: 700; }
+  .top-row { display: flex; gap: 10px; align-items: flex-start; }
+  .top-row .dial-face { flex: 1; min-width: 0; margin-top: 0; }
   /* ===== ダイヤル窓 ===== */
   .dial-face {
-    margin-top: 10px; border-radius: 12px; padding: 12px 14px 10px; position: relative;
+    border-radius: 12px; padding: 12px 14px 10px; position: relative;
     background:
       radial-gradient(120% 60% at 50% 0%, rgba(255,176,84,.22), rgba(255,176,84,0) 55%),
       linear-gradient(180deg, #3b332a 0%, #2a241c 55%, #211c16 100%);
@@ -103,6 +103,8 @@
   .dial-band .tick.major::before { height: 18px; width: 2px; background: rgba(90,45,5,.8); }
   .dial-needle { position: absolute; top: 4px; width: 2.5px; height: 30px; margin-left: -1.25px; background: var(--radio-needle);
     box-shadow: 0 0 7px rgba(195,63,46,.95), 0 0 2px rgba(195,63,46,.9); left: 0%; transition: left .5s ease; pointer-events: none; }
+  .band-labels { position: relative; height: 13px; margin-top: 2px; }
+  .band-labels span { position: absolute; transform: translateX(-50%); font-size: 8.5px; color: #cdbf9f; font-weight: 700; white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .dial-needle { transition: none; } }
   .seek-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
   .seek-row .tm { font-size: 11px; color: #cdbf9f; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -110,7 +112,9 @@
   .state-row { display: flex; justify-content: flex-end; margin-top: 1px; }
   .state-row span { font-size: 10.5px; color: #d8b878; letter-spacing: .12em; font-weight: 700; }
   /* ===== 操作部 ===== */
-  .controls { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-top: 14px; }
+  .controls { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-top: 12px; }
+  .preset-row-full { display: flex; gap: 5px; margin-top: 12px; }
+  .preset-row-full .preset-gold { flex: 1; padding: 0 2px; }
   .knob-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; flex-shrink: 0; }
   .knob-gold {
     width: 64px; height: 64px; border-radius: 50%; border: none; cursor: pointer; position: relative; color: #4a3805;
@@ -200,39 +204,36 @@
       <div class="dial-panel">
         <span class="panel-screw screw-tl"></span><span class="panel-screw screw-tr"></span>
         <span class="panel-screw screw-bl"></span><span class="panel-screw screw-br"></span>
-        <div class="brand">TACHIKOMA</div>
-        <div class="model">MORNING PODCAST RADIO</div>
-        <div class="dial-face">
-          <div class="now" id="nowTitle">エピソードを選んでください</div>
-          <div class="date-row"><span id="nowDate">—</span></div>
-          <div class="dial-band" id="dialBand"><div class="dial-needle" id="needle"></div></div>
-          <div class="seek-row">
-            <span class="tm" id="cur">0:00</span>
-            <input type="range" id="seek" min="0" max="1000" value="0" aria-label="再生位置">
-            <span class="tm" id="total">0:00</span>
-          </div>
-          <div class="state-row"><span id="stateLabel">停止中</span></div>
-        </div>
-        <div class="controls">
+        <div class="top-row">
           <div class="knob-wrap">
             <button class="knob-gold" id="playKnob" aria-label="再生・一時停止"><span id="playGlyph" style="font-size:23px;">▶</span></button>
             <div class="knob-label">PLAY</div>
           </div>
-          <div class="mid">
-            <div class="preset-row">
-              <button class="preset-gold" id="prevBtn" aria-label="前のエピソード">前へ</button>
-              <button class="preset-gold" id="back30" aria-label="30秒戻る">−30秒</button>
-              <button class="preset-gold" id="preset1" aria-label="プリセット1">1</button>
-              <button class="preset-gold" id="preset2" aria-label="プリセット2">2</button>
-              <button class="preset-gold" id="preset3" aria-label="プリセット3">3</button>
-              <button class="preset-gold" id="fwd30" aria-label="30秒進む">+30秒</button>
-              <button class="preset-gold" id="nextBtn" aria-label="次のエピソード">次へ</button>
+          <div class="dial-face">
+            <div class="now" id="nowTitle">エピソードを選んでください</div>
+            <div class="date-row"><span id="nowDate">—</span></div>
+            <div class="dial-band" id="dialBand"><div class="dial-needle" id="needle"></div></div>
+            <div class="band-labels" id="bandLabels"></div>
+            <div class="seek-row">
+              <span class="tm" id="cur">0:00</span>
+              <input type="range" id="seek" min="0" max="1000" value="0" aria-label="再生位置">
+              <span class="tm" id="total">0:00</span>
             </div>
+            <div class="state-row"><span id="stateLabel">停止中</span></div>
           </div>
           <div class="knob-wrap">
             <button class="knob-gold" id="volKnob" aria-label="音量"><span class="mark" id="volMark"></span><span style="font-size:18px;">♪</span></button>
-            <div class="knob-label">VOL <span id="volLabel">100</span></div>
+            <div class="knob-label">VOL <span id="volLabel">90</span></div>
           </div>
+        </div>
+        <div class="preset-row-full">
+          <button class="preset-gold" id="prevBtn" aria-label="前のエピソード">⏮</button>
+          <button class="preset-gold" id="back30" aria-label="30秒戻る">−30秒</button>
+          <button class="preset-gold" id="preset1" aria-label="プリセット1">1</button>
+          <button class="preset-gold" id="preset2" aria-label="プリセット2">2</button>
+          <button class="preset-gold" id="preset3" aria-label="プリセット3">3</button>
+          <button class="preset-gold" id="fwd30" aria-label="30秒進む">+30秒</button>
+          <button class="preset-gold" id="nextBtn" aria-label="次のエピソード">⏭</button>
         </div>
         <div class="radio-grille" id="grille"><span class="grille-brand">MORNING PODCAST RADIO</span></div>
       </div>
@@ -260,24 +261,35 @@
   var sleeps = [0, 15, 30, 45, 60], sleepIdx = 0, sleepTimer = null;
   var POS_KEY = 'podcast-radio-pos', VOL_KEY = 'podcast-radio-vol';
   var pos = {}; try { pos = JSON.parse(localStorage.getItem(POS_KEY) || '{}'); } catch(e) {}
-  var vol = parseFloat(localStorage.getItem(VOL_KEY) || '1'); if (!(vol >= 0 && vol <= 1)) vol = 1;
+  var vol = parseFloat(localStorage.getItem(VOL_KEY) || '0.9'); if (!(vol >= 0 && vol <= 1)) vol = 0.9;
   audio.volume = vol;
 
   var $ = function(id){ return document.getElementById(id); };
   function fmt(s){ if (!isFinite(s) || s < 0) s = 0; s = Math.round(s); return Math.floor(s/60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function fullDate(ep){ try { var p = ep.date.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return (+p[1]) + '月' + (+p[2]) + '日（' + '日月火水木金土'[d.getDay()] + '）'; } catch(e) { return ep.dateLabel; } }
   function savePos(){ if (current >= 0 && episodes[current]) { pos[episodes[current].slug] = audio.currentTime; try { localStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch(e) {} } }
 
   function renderTicks(){
     var band = $('dialBand');
     band.querySelectorAll('.tick').forEach(function(t){ t.remove(); });
+    var labels = $('bandLabels'); labels.innerHTML = '';
     var n = episodes.length;
     episodes.forEach(function(ep, i){
+      var leftPct = (n <= 1 ? 50 : (i / (n - 1)) * 100);
       var b = document.createElement('button');
       b.className = 'tick' + (i % 5 === 0 ? ' major' : '');
-      b.style.left = (n <= 1 ? 50 : (i / (n - 1)) * 100) + '%';
+      b.style.left = leftPct + '%';
       b.setAttribute('aria-label', ep.title);
       b.addEventListener('click', function(){ select(i, true); });
       band.appendChild(b);
+      if (i % 5 === 0 || i === n - 1) {
+        var s = document.createElement('span');
+        s.textContent = ep.dateLabel;
+        s.style.left = 'calc(' + leftPct + '% )';
+        if (i === 0) s.style.transform = 'translateX(0)';
+        if (i === n - 1) s.style.transform = 'translateX(-100%)';
+        labels.appendChild(s);
+      }
     });
   }
   function renderList(){
@@ -287,7 +299,7 @@
       var left = pos[ep.slug] || 0;
       var resume = left > 15 && ep.duration && left < ep.duration - 15 ? ' ・ <span class="resume">途中 ' + fmt(left) + ' から</span>' : '';
       var glyph = (i === current && !audio.paused) ? '⏸' : '▶';
-      b.innerHTML = '<span class="playball">' + glyph + '</span><span class="meta"><span class="t">' + ep.title + '</span><div class="sub">' + ep.dateLabel + ' ・ ' + fmt(ep.duration) + resume + '</div></span>';
+      b.innerHTML = '<span class="playball">' + glyph + '</span><span class="meta"><span class="t">' + ep.title + '</span><div class="sub">' + fullDate(ep) + ' ・ ' + fmt(ep.duration) + resume + '</div></span>';
       b.addEventListener('click', function(){ select(i, true); });
       list.appendChild(b);
     });
@@ -304,7 +316,7 @@
     if (current < 0 || !episodes[current]) return;
     var ep = episodes[current];
     $('nowTitle').textContent = ep.title;
-    $('nowDate').textContent = ep.dateLabel;
+    $('nowDate').textContent = fullDate(ep);
     var n = episodes.length;
     $('needle').style.left = (n <= 1 ? 50 : (current / (n - 1)) * 100) + '%';
     if ('mediaSession' in navigator) {
