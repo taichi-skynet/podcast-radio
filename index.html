@@ -9,158 +9,246 @@
 <meta name="theme-color" content="#9fc6ad">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --bg: #f3ecdd; --surface: #fffaf0; --text: #2b2a24; --dim: #7a7263;
+    --border: #ddd2ba; --accent: #4f7d66; --on-accent: #ffffff;
+    --radio-body: #6fa287; --radio-body-dark: #4f7d66; --radio-body-light: #93bda6;
+    --radio-cream: #f7efdb; --radio-gold: #c9a227; --radio-gold-dark: #97771a;
+    --radio-dial: #23282a; --radio-needle: #c33f2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #20241f; --surface: #2b2f2a; --text: #f0ead8; --dim: #a89f8a; --border: #454a42; --accent: #8fc3a8; }
+  }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
-    background: #20241f radial-gradient(120% 90% at 50% 0%, #2c332a 0%, #20241f 55%, #171a16 100%);
-    color: #f2ead8; min-height: 100vh;
+    font-family: "Zen Maru Gothic", -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
     display: flex; flex-direction: column; align-items: center;
-    padding: max(18px, env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+    padding: max(16px, env(safe-area-inset-top)) 12px calc(40px + env(safe-area-inset-bottom));
   }
-  .radio {
-    width: min(430px, 100%);
+  .wrap { width: min(672px, 100%); }
+  /* ===== ラジオ本体 ===== */
+  .radio-body {
+    border-radius: 28px; padding: 12px; position: relative;
     background:
-      radial-gradient(90% 60% at 18% 0%, rgba(255,255,255,.28), rgba(255,255,255,0) 55%),
-      radial-gradient(70% 45% at 88% 100%, rgba(70,84,66,.35), rgba(70,84,66,0) 60%),
-      linear-gradient(155deg, #b7d8c0 0%, #9fc6ad 42%, #8ab59c 78%, #7da78f 100%);
-    border-radius: 30px;
+      radial-gradient(60% 34% at 8% 0%, rgba(255,255,255,.35), rgba(255,255,255,0) 60%),
+      radial-gradient(38% 26% at 96% 12%, rgba(64,50,20,.16), rgba(64,50,20,0) 65%),
+      radial-gradient(30% 22% at 4% 88%, rgba(64,50,20,.14), rgba(64,50,20,0) 65%),
+      radial-gradient(46% 30% at 88% 96%, rgba(30,46,36,.22), rgba(30,46,36,0) 65%),
+      radial-gradient(90% 55% at 50% 115%, rgba(24,38,30,.28), rgba(24,38,30,0) 60%),
+      radial-gradient(70% 40% at 50% -10%, rgba(255,255,255,.22), rgba(255,255,255,0) 60%),
+      linear-gradient(160deg, #93bda6 0%, #6fa287 45%, #4f7d66 100%);
     box-shadow:
-      inset 0 2px 3px rgba(255,255,255,.55),
-      inset 0 -14px 28px rgba(52,74,58,.35),
-      inset 2px 0 6px rgba(255,255,255,.18),
-      inset -3px 0 8px rgba(52,74,58,.22),
-      0 24px 44px rgba(0,0,0,.5);
+      inset 0 2px 3px rgba(255,255,255,.5),
+      inset 0 -14px 28px rgba(35,58,44,.35),
+      inset 2px 0 6px rgba(255,255,255,.16),
+      inset -3px 0 8px rgba(35,58,44,.22),
+      0 16px 30px rgba(43,42,36,.34);
     border: 1px solid transparent;
-    padding: 18px 18px 16px;
-    position: relative;
   }
-  .handle {
-    width: 56%; height: 26px; margin: -6px auto 10px;
-    border: 7px solid #a8874f; border-bottom: none;
-    border-radius: 60px 60px 0 0;
-    box-shadow: inset 0 2px 3px rgba(255,255,255,.5), 0 -1px 2px rgba(60,45,20,.35);
-    background: linear-gradient(180deg, rgba(214,182,110,.35), rgba(214,182,110,0));
+  @media (min-width: 640px) { .radio-body { padding: 16px; } }
+  .radio-handle {
+    width: 54%; height: 24px; margin: 0 auto 8px; position: relative;
+    border: 7px solid #7fae94; border-bottom: none; border-radius: 60px 60px 0 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0));
+    box-shadow: inset 0 2px 3px rgba(255,255,255,.45);
   }
-  .plate {
-    background: linear-gradient(180deg, #e9e7e1, #cfccc2);
-    border-radius: 14px; padding: 10px 14px 12px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 5px rgba(90,88,80,.35), 0 2px 6px rgba(40,50,42,.35);
-    outline: 1px solid rgba(168,135,79,.65); outline-offset: -5px;
-    position: relative;
+  .radio-handle::before, .radio-handle::after {
+    content: ""; position: absolute; bottom: -9px; width: 16px; height: 14px; border-radius: 3px;
+    background: linear-gradient(180deg, #ecd27a, #b98d1e 55%, #7a5c10);
+    box-shadow: inset 0 1px 1px rgba(255,246,214,.8), 0 1px 2px rgba(50,40,10,.4);
   }
-  .plate .brand { text-align: center; color: #6d5a33; letter-spacing: .35em; font-size: 11px; font-weight: 700; }
-  .plate .model { text-align: center; color: #7a766a; font-size: 10px; letter-spacing: .18em; margin-top: 2px; }
-  .dialwin {
-    margin-top: 10px; border-radius: 10px; padding: 10px 12px 8px;
-    background: linear-gradient(180deg, #4a3826, #3a2c1e 60%, #2f2317);
-    box-shadow: inset 0 2px 10px rgba(0,0,0,.75), inset 0 -1px 0 rgba(255,205,130,.25);
-    color: #f5c877;
-  }
-  .dialwin .now { display: block; width: 100%; font-size: 13px; font-weight: 700; line-height: 1.45; white-space: normal; line-break: strict; word-break: normal; overflow-wrap: anywhere; }
-  .dialwin .sub { font-size: 11px; color: #d8b878; margin-top: 2px; display: flex; justify-content: space-between; }
-  .band { position: relative; height: 22px; margin-top: 8px; border-top: 1px solid rgba(245,200,119,.5); }
-  .band .ticks { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(245,200,119,.55) 0 1px, transparent 1px 10%); }
-  .needle { position: absolute; top: -3px; bottom: -2px; width: 2px; background: #ff8a3c; box-shadow: 0 0 6px rgba(255,138,60,.9); left: 0%; transition: left .35s ease; }
-  .progress { margin-top: 12px; }
-  .progress input[type=range] { width: 100%; accent-color: #b08d4f; height: 28px; }
-  .times { display: flex; justify-content: space-between; font-size: 11px; color: #54492e; font-weight: 600; margin-top: -4px; }
-  .controls { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 12px; }
-  .knob-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-  .knob {
-    width: 74px; height: 74px; border-radius: 50%; border: none; cursor: pointer; position: relative;
+  .radio-handle::before { left: -13px; }
+  .radio-handle::after { right: -13px; }
+  /* ===== フェイスパネル ===== */
+  .dial-panel {
+    position: relative; border-radius: 16px; padding: 14px 14px 12px;
     background:
-      repeating-conic-gradient(from 0deg, rgba(255,235,190,.16) 0deg 2deg, rgba(0,0,0,.05) 2deg 4deg),
-      radial-gradient(circle at 34% 30%, #e6cd8f, #c8a75e 55%, #a8874f 82%, #8a6c3c);
-    box-shadow: 0 5px 10px rgba(50,40,18,.45), inset 0 2px 3px rgba(255,246,214,.8), inset 0 -4px 7px rgba(84,62,24,.55);
-    color: #4a3a1c;
+      repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,.03) 2px 4px),
+      linear-gradient(180deg, #e2e6e1 0%, #bcc1bb 38%, #a2a7a1 68%, #c6cbc4 100%);
+    border: 2px solid #a8873a;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -3px 7px rgba(80,84,80,.35), 0 2px 6px rgba(35,50,40,.3);
   }
-  .knob:active { transform: scale(.96); }
-  .knob .mark { position: absolute; left: 50%; top: 6px; width: 4px; height: 14px; margin-left: -2px; border-radius: 2px; background: #5d4718; }
-  .knob-label { font-size: 10px; letter-spacing: .22em; color: #43523f; font-weight: 700; }
-  .mid { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; padding: 0 6px; }
-  .transport { display: flex; gap: 8px; }
-  .tbtn {
-    border: 1px solid rgba(90,80,50,.35); background: linear-gradient(180deg, #f4f1e6, #ddd8c6);
-    color: #4c4326; border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
-    box-shadow: 0 2px 4px rgba(50,45,25,.25);
+  .panel-screw { position: absolute; width: 11px; height: 11px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f6e08a, #c9a227 55%, #8a6a14);
+    box-shadow: inset 0 -1px 2px rgba(70,52,8,.6), 0 1px 1px rgba(40,40,30,.35); }
+  .panel-screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 50%; height: 1.6px; margin-top: -0.8px; background: #5d4710; border-radius: 1px; }
+  .screw-tl { top: 6px; left: 6px; transform: rotate(24deg); }
+  .screw-tr { top: 6px; right: 6px; transform: rotate(103deg); }
+  .screw-bl { bottom: 6px; left: 6px; transform: rotate(67deg); }
+  .screw-br { bottom: 6px; right: 6px; transform: rotate(148deg); }
+  .brand { text-align: center; color: #6d5a33; letter-spacing: .35em; font-size: 11px; font-weight: 900; }
+  .model { text-align: center; color: #7a766a; font-size: 10px; letter-spacing: .18em; margin-top: 2px; font-weight: 700; }
+  /* ===== ダイヤル窓 ===== */
+  .dial-face {
+    margin-top: 10px; border-radius: 12px; padding: 12px 14px 10px; position: relative;
+    background:
+      radial-gradient(120% 60% at 50% 0%, rgba(255,176,84,.22), rgba(255,176,84,0) 55%),
+      linear-gradient(180deg, #3b332a 0%, #2a241c 55%, #211c16 100%);
+    box-shadow: inset 0 2px 12px rgba(0,0,0,.8), inset 0 0 0 2px #8a6a14, inset 0 -1px 0 rgba(255,205,130,.2);
+    color: var(--radio-cream);
   }
-  .tbtn:active { transform: scale(.96); }
-  .tbtn.on { background: linear-gradient(180deg, #e9c979, #cfa64f); color: #43330d; }
-  .grille { margin-top: 14px; display: flex; flex-direction: column; gap: 5px; padding: 2px 4px 0; }
-  .grille i { display: block; height: 5px; border-radius: 3px; background: linear-gradient(180deg, #d9d6cc, #a9a499); box-shadow: inset 0 1px 1px rgba(255,255,255,.8), 0 1px 1px rgba(40,50,42,.3); }
-  .feet { display: flex; justify-content: space-between; padding: 8px 26px 0; }
-  .feet i { width: 44px; height: 9px; border-radius: 0 0 8px 8px; background: linear-gradient(180deg, #8a6c3c, #6d5527); display: block; }
-  .list-head { width: min(430px, 100%); display: flex; align-items: center; justify-content: space-between; margin: 22px 4px 8px; padding: 0 4px; }
-  h2.list-title { font-size: 13px; letter-spacing: .2em; color: #cbbd93; margin: 0; font-weight: 700; }
-  .reload-btn {
-    border: 1px solid rgba(255,240,200,.3); background: rgba(255,252,240,.08); color: #f2ead8;
-    border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer; font: inherit;
+  .dial-face .now { display: block; width: 100%; font-size: 13px; font-weight: 700; line-height: 1.5; white-space: normal; line-break: strict; word-break: normal; overflow-wrap: anywhere; color: #f7efdb; min-height: 1.5em; }
+  @media (min-width: 640px) { .dial-face .now { font-size: 14px; } }
+  .dial-face .date-row { text-align: right; font-size: 11px; color: #cdbf9f; margin-top: 3px; }
+  .dial-band { position: relative; height: 40px; margin-top: 8px; border-radius: 5px; overflow: hidden;
+    background: linear-gradient(180deg, #eda95f, #d98a4a); box-shadow: inset 0 2px 5px rgba(120,60,10,.5), inset 0 -1px 0 rgba(255,230,180,.5); }
+  .dial-band .tick { position: absolute; top: 0; bottom: 0; width: 32px; margin-left: -16px; background: none; border: none; cursor: pointer; padding: 0; }
+  .dial-band .tick::before { content: ""; position: absolute; left: 50%; top: 5px; width: 1.5px; height: 12px; margin-left: -0.75px; background: rgba(90,45,5,.55); }
+  .dial-band .tick.major::before { height: 18px; width: 2px; background: rgba(90,45,5,.8); }
+  .dial-needle { position: absolute; top: 4px; width: 2.5px; height: 30px; margin-left: -1.25px; background: var(--radio-needle);
+    box-shadow: 0 0 7px rgba(195,63,46,.95), 0 0 2px rgba(195,63,46,.9); left: 0%; transition: left .5s ease; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .dial-needle { transition: none; } }
+  .seek-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .seek-row .tm { font-size: 11px; color: #cdbf9f; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .seek-row input[type=range] { flex: 1; accent-color: var(--radio-gold); height: 24px; }
+  .state-row { display: flex; justify-content: flex-end; margin-top: 1px; }
+  .state-row span { font-size: 10.5px; color: #d8b878; letter-spacing: .12em; font-weight: 700; }
+  /* ===== 操作部 ===== */
+  .controls { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-top: 14px; }
+  .knob-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; flex-shrink: 0; }
+  .knob-gold {
+    width: 64px; height: 64px; border-radius: 50%; border: none; cursor: pointer; position: relative; color: #4a3805;
+    background:
+      repeating-radial-gradient(circle at 50% 50%, rgba(255,244,200,.14) 0 2px, rgba(90,66,10,.08) 2px 4px),
+      radial-gradient(circle at 34% 30%, #f6e08a, #ddb945 36%, #c9a227 56%, #8a6a14 86%, #6d5310);
+    box-shadow: 0 5px 10px rgba(50,40,10,.4), inset 0 2px 3px rgba(255,246,214,.85), inset 0 -4px 7px rgba(84,62,10,.55);
+    display: flex; align-items: center; justify-content: center;
   }
-  .reload-btn:active { transform: scale(.96); }
-  .reload-btn:disabled { opacity: .55; }
-  .list { width: min(430px, 100%); display: flex; flex-direction: column; gap: 8px; }
+  @media (min-width: 640px) { .knob-gold { width: 72px; height: 72px; } }
+  .knob-gold:active { transform: scale(.96); transition: transform .15s ease-out; }
+  .knob-gold .mark { position: absolute; left: 50%; top: 5px; width: 4px; height: 13px; margin-left: -2px; border-radius: 2px; background: #5d4710; }
+  .knob-label { font-size: 11px; font-weight: 700; letter-spacing: .22em; color: #2e3d34; }
+  .mid { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; padding-top: 8px; min-width: 0; }
+  .preset-row { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+  .preset-gold {
+    height: 36px; min-width: 36px; padding: 0 9px; border-radius: 6px; border: 1px solid rgba(90,66,10,.45); cursor: pointer;
+    font-family: inherit; font-size: 12px; font-weight: 700; color: #43330d;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,244,200,.12) 0 2px, rgba(90,66,10,.06) 2px 4px),
+      linear-gradient(180deg, #ecd27a, #c39a25 55%, #97771a);
+    box-shadow: 0 2px 4px rgba(50,40,10,.3), inset 0 1px 1px rgba(255,246,214,.7);
+  }
+  .preset-gold:active { transform: scale(.96); transition: transform .15s ease-out; }
+  .preset-gold.on { background: linear-gradient(180deg, #b98d1e, #97771a); box-shadow: inset 0 2px 6px rgba(60,42,4,.55); color: #2e2104; }
+  /* ===== スピーカーグリル ===== */
+  .radio-grille {
+    margin-top: 14px; height: 128px; border-radius: 16px; border: 2px solid #878e90; position: relative; overflow: hidden;
+    background:
+      repeating-linear-gradient(90deg, rgba(216,220,221,.28) 0 3px, rgba(0,0,0,0) 3px 12px),
+      repeating-linear-gradient(45deg, rgba(216,220,221,.10) 0 2px, rgba(0,0,0,0) 2px 11px),
+      repeating-linear-gradient(-45deg, rgba(216,220,221,.10) 0 2px, rgba(0,0,0,0) 2px 11px),
+      linear-gradient(180deg, #2b2f31, #232628);
+    box-shadow: inset 0 3px 10px rgba(0,0,0,.65), inset 0 -1px 0 rgba(255,255,255,.14);
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px;
+  }
+  @media (min-width: 640px) { .radio-grille { height: 144px; } }
+  .radio-grille .grille-brand { font-size: 12px; letter-spacing: .35em; color: rgba(216,220,221,.8); font-weight: 700; padding-left: .35em; }
+  .radio-grille::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(60% 60% at 50% 45%, rgba(255,196,100,.35), rgba(255,196,100,0) 70%); }
+  .radio-grille.grille-live::after { animation: grilleGlow 2.6s ease-in-out infinite; }
+  @keyframes grilleGlow { 0%, 100% { opacity: .08; } 50% { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .radio-grille.grille-live::after { animation: none; opacity: .08; } }
+  .radio-feet { display: flex; justify-content: space-between; padding: 7px 30px 0; }
+  .radio-feet i { width: 74px; height: 12px; border-radius: 0 0 8px 8px; display: block;
+    background: linear-gradient(180deg, #33503f, #10160f); box-shadow: 0 2px 3px rgba(30,35,25,.4); }
+  /* ===== 下段ピル操作 ===== */
+  .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .pill {
+    border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 9px 16px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 36px;
+    box-shadow: 0 1px 3px rgba(43,42,36,.12);
+  }
+  .pill:active { transform: scale(.96); transition: transform .15s ease-out; }
+  .pill.on { border-color: var(--accent); color: var(--accent); }
+  .pill-accent { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  .pill:disabled { opacity: .55; }
+  /* ===== 番組表 ===== */
+  h2.list-title { font-family: "Zen Maru Gothic", sans-serif; font-size: 18px; font-weight: 900; color: var(--text); margin: 24px 2px 10px; }
+  .list { display: flex; flex-direction: column; gap: 8px; }
   .ep {
-    display: flex; gap: 10px; align-items: center; text-align: left; width: 100%;
-    background: rgba(255,252,240,.06); border: 1px solid rgba(255,240,200,.14);
-    border-radius: 14px; padding: 11px 13px; color: #f2ead8; cursor: pointer; font: inherit;
+    display: flex; gap: 12px; align-items: center; text-align: left; width: 100%;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; color: var(--text); cursor: pointer; font: inherit;
   }
   .ep:active { transform: scale(.98); }
-  .ep .d { font-size: 11px; color: #cbbd93; white-space: nowrap; }
-  .ep .t { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
-  .ep .dur { margin-left: auto; font-size: 11px; color: #b7ab8b; white-space: nowrap; }
-  .ep.playing { border-color: rgba(255,190,90,.75); background: rgba(255,190,90,.12); }
-  .ep .resume { font-size: 10.5px; color: #ffcf87; }
-  .note { width: min(430px, 100%); font-size: 11.5px; line-height: 1.7; color: #a99e80; margin: 18px 4px 0; }
+  .ep.playing { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .ep .playball {
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; color: #4a3805;
+    background:
+      repeating-radial-gradient(circle at 50% 50%, rgba(255,244,200,.14) 0 2px, rgba(90,66,10,.08) 2px 4px),
+      radial-gradient(circle at 34% 30%, #f6e08a, #ddb945 36%, #c9a227 56%, #8a6a14 86%, #6d5310);
+    box-shadow: 0 3px 6px rgba(50,40,10,.35), inset 0 1px 2px rgba(255,246,214,.85), inset 0 -3px 5px rgba(84,62,10,.5);
+  }
+  .ep .meta { min-width: 0; flex: 1; }
+  .ep .t { font-size: 15px; font-weight: 700; line-height: 1.45; white-space: normal; line-break: strict; word-break: normal; overflow-wrap: anywhere; }
+  .ep .sub { font-size: 13px; color: var(--dim); margin-top: 2px; line-height: 1.5; }
+  .ep .resume { color: var(--accent); font-weight: 700; }
+  .note { font-size: 12px; line-height: 1.8; color: var(--dim); margin: 18px 2px 0; }
 </style>
 </head>
 <body>
-  <div class="radio">
-    <div class="handle"></div>
-    <div class="plate">
-      <div class="brand">TACHIKOMA</div>
-      <div class="model">MORNING PODCAST RADIO</div>
-      <div class="dialwin">
-        <div class="now" id="nowTitle">エピソードを選んでください</div>
-        <div class="sub"><span id="nowDate">—</span><span id="stateLabel">停止中</span></div>
-        <div class="band"><div class="ticks"></div><div class="needle" id="needle"></div></div>
-      </div>
-      <div class="progress">
-        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="再生位置">
-        <div class="times"><span id="cur">0:00</span><span id="remain">-0:00</span></div>
-      </div>
-      <div class="controls">
-        <div class="knob-wrap">
-          <button class="knob" id="playKnob" aria-label="再生・一時停止"><span class="mark"></span><span id="playGlyph" style="font-size:24px;">▶</span></button>
-          <div class="knob-label">PLAY</div>
-        </div>
-        <div class="mid">
-          <div class="transport">
-            <button class="tbtn" id="back30">↩ 30秒</button>
-            <button class="tbtn" id="fwd30">30秒 ↪</button>
+  <div class="wrap">
+    <div class="radio-body">
+      <div class="radio-handle"></div>
+      <div class="dial-panel">
+        <span class="panel-screw screw-tl"></span><span class="panel-screw screw-tr"></span>
+        <span class="panel-screw screw-bl"></span><span class="panel-screw screw-br"></span>
+        <div class="brand">TACHIKOMA</div>
+        <div class="model">MORNING PODCAST RADIO</div>
+        <div class="dial-face">
+          <div class="now" id="nowTitle">エピソードを選んでください</div>
+          <div class="date-row"><span id="nowDate">—</span></div>
+          <div class="dial-band" id="dialBand"><div class="dial-needle" id="needle"></div></div>
+          <div class="seek-row">
+            <span class="tm" id="cur">0:00</span>
+            <input type="range" id="seek" min="0" max="1000" value="0" aria-label="再生位置">
+            <span class="tm" id="total">0:00</span>
           </div>
-          <div class="transport">
-            <button class="tbtn" id="speedBtn">1.0×</button>
-            <button class="tbtn" id="sleepBtn">タイマー OFF</button>
+          <div class="state-row"><span id="stateLabel">停止中</span></div>
+        </div>
+        <div class="controls">
+          <div class="knob-wrap">
+            <button class="knob-gold" id="playKnob" aria-label="再生・一時停止"><span id="playGlyph" style="font-size:23px;">▶</span></button>
+            <div class="knob-label">PLAY</div>
+          </div>
+          <div class="mid">
+            <div class="preset-row">
+              <button class="preset-gold" id="prevBtn" aria-label="前のエピソード">前へ</button>
+              <button class="preset-gold" id="back30" aria-label="30秒戻る">−30秒</button>
+              <button class="preset-gold" id="preset1" aria-label="プリセット1">1</button>
+              <button class="preset-gold" id="preset2" aria-label="プリセット2">2</button>
+              <button class="preset-gold" id="preset3" aria-label="プリセット3">3</button>
+              <button class="preset-gold" id="fwd30" aria-label="30秒進む">+30秒</button>
+              <button class="preset-gold" id="nextBtn" aria-label="次のエピソード">次へ</button>
+            </div>
+          </div>
+          <div class="knob-wrap">
+            <button class="knob-gold" id="volKnob" aria-label="音量"><span class="mark" id="volMark"></span><span style="font-size:18px;">♪</span></button>
+            <div class="knob-label">VOL <span id="volLabel">100</span></div>
           </div>
         </div>
-        <div class="knob-wrap">
-          <button class="knob" id="volKnob" aria-label="音量"><span class="mark" id="volMark"></span><span style="font-size:19px;">♪</span></button>
-          <div class="knob-label">VOL <span id="volLabel">100</span></div>
-        </div>
+        <div class="radio-grille" id="grille"><span class="grille-brand">MORNING PODCAST RADIO</span></div>
       </div>
-      <div class="grille"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="radio-feet"><i></i><i></i></div>
     </div>
-    <div class="feet"><i></i><i></i></div>
-  </div>
 
-  <div class="list-head">
-    <h2 class="list-title">エピソード</h2>
-    <button class="reload-btn" id="reloadBtn">⟳ 最新を読み込む</button>
+    <div class="pill-row">
+      <button class="pill" id="speedBtn">速度 1×</button>
+      <button class="pill" id="sleepBtn">タイマー OFF</button>
+      <button class="pill pill-accent" id="reloadBtn">⟳ 最新を読み込む</button>
+    </div>
+
+    <h2 class="list-title">番組表</h2>
+    <div class="list" id="list"></div>
+    <p class="note">Safariのタブで開いたまま再生すると、画面ロックやアプリ切り替えでも再生が続き、ロック画面からも操作できます。ホーム画面に追加したショートカットでは、iOSのバージョンによって止まることがあります。その場合はSafariで開き直してください。再生位置はこの端末に保存され、続きから再生できます。</p>
   </div>
-  <div class="list" id="list"></div>
-  <p class="note">Safariのタブで開いたまま再生すると、画面ロックやアプリ切り替えでも再生が続き、ロック画面からも操作できます。ホーム画面に追加したショートカットでは、iOSのバージョンによって止まることがあります。その場合はSafariで開き直してください。再生位置はこの端末に保存され、続きから再生できます。</p>
 
   <audio id="player" preload="metadata" playsinline></audio>
 
@@ -168,8 +256,8 @@
 (function(){
   var audio = document.getElementById('player');
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
-  var episodes = [], current = -1, speeds = [1, 1.25, 1.5, 2], speedIdx = 0;
-  var sleeps = [0, 15, 30, 60], sleepIdx = 0, sleepTimer = null;
+  var episodes = [], current = -1, speeds = [1, 1.25, 1.5, 2, 0.75], speedIdx = 0;
+  var sleeps = [0, 15, 30, 45, 60], sleepIdx = 0, sleepTimer = null;
   var POS_KEY = 'podcast-radio-pos', VOL_KEY = 'podcast-radio-vol';
   var pos = {}; try { pos = JSON.parse(localStorage.getItem(POS_KEY) || '{}'); } catch(e) {}
   var vol = parseFloat(localStorage.getItem(VOL_KEY) || '1'); if (!(vol >= 0 && vol <= 1)) vol = 1;
@@ -179,15 +267,37 @@
   function fmt(s){ if (!isFinite(s) || s < 0) s = 0; s = Math.round(s); return Math.floor(s/60) + ':' + ('0' + (s % 60)).slice(-2); }
   function savePos(){ if (current >= 0 && episodes[current]) { pos[episodes[current].slug] = audio.currentTime; try { localStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch(e) {} } }
 
+  function renderTicks(){
+    var band = $('dialBand');
+    band.querySelectorAll('.tick').forEach(function(t){ t.remove(); });
+    var n = episodes.length;
+    episodes.forEach(function(ep, i){
+      var b = document.createElement('button');
+      b.className = 'tick' + (i % 5 === 0 ? ' major' : '');
+      b.style.left = (n <= 1 ? 50 : (i / (n - 1)) * 100) + '%';
+      b.setAttribute('aria-label', ep.title);
+      b.addEventListener('click', function(){ select(i, true); });
+      band.appendChild(b);
+    });
+  }
   function renderList(){
     var list = $('list'); list.innerHTML = '';
     episodes.forEach(function(ep, i){
       var b = document.createElement('button'); b.className = 'ep' + (i === current ? ' playing' : '');
       var left = pos[ep.slug] || 0;
-      var resume = left > 15 && ep.duration && left < ep.duration - 15 ? '<div class="resume">続きから ' + fmt(left) + '</div>' : '';
-      b.innerHTML = '<span class="d">' + ep.dateLabel + '</span><span><span class="t">' + ep.title + '</span>' + resume + '</span><span class="dur">' + fmt(ep.duration) + '</span>';
+      var resume = left > 15 && ep.duration && left < ep.duration - 15 ? ' ・ <span class="resume">途中 ' + fmt(left) + ' から</span>' : '';
+      var glyph = (i === current && !audio.paused) ? '⏸' : '▶';
+      b.innerHTML = '<span class="playball">' + glyph + '</span><span class="meta"><span class="t">' + ep.title + '</span><div class="sub">' + ep.dateLabel + ' ・ ' + fmt(ep.duration) + resume + '</div></span>';
       b.addEventListener('click', function(){ select(i, true); });
       list.appendChild(b);
+    });
+  }
+  function markPresets(){
+    [1, 2, 3].forEach(function(k){
+      var el = $('preset' + k);
+      el.classList.toggle('on', current === k - 1);
+      el.disabled = episodes.length < k;
+      el.style.opacity = episodes.length < k ? '.45' : '';
     });
   }
   function updateDial(){
@@ -205,6 +315,7 @@
         });
       } catch(e) {}
     }
+    markPresets();
     renderList();
   }
   function select(i, autoplay){
@@ -228,11 +339,16 @@
     if (audio.paused) audio.play(); else audio.pause();
   }
   $('playKnob').addEventListener('click', toggle);
+  $('prevBtn').addEventListener('click', function(){ if (current > 0) select(current - 1, true); });
+  $('nextBtn').addEventListener('click', function(){ if (current + 1 < episodes.length) select(current + 1, true); });
   $('back30').addEventListener('click', function(){ audio.currentTime = Math.max(0, audio.currentTime - 30); });
   $('fwd30').addEventListener('click', function(){ audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 30); });
+  [1, 2, 3].forEach(function(k){
+    $('preset' + k).addEventListener('click', function(){ if (episodes.length >= k) select(k - 1, true); });
+  });
   $('speedBtn').addEventListener('click', function(){
     speedIdx = (speedIdx + 1) % speeds.length; audio.playbackRate = speeds[speedIdx];
-    $('speedBtn').textContent = speeds[speedIdx].toFixed(2).replace(/0$/, '') + '×';
+    $('speedBtn').textContent = '速度 ' + speeds[speedIdx] + '×';
   });
   $('sleepBtn').addEventListener('click', function(){
     sleepIdx = (sleepIdx + 1) % sleeps.length;
@@ -251,16 +367,18 @@
     $('volMark').style.transformOrigin = '50% 34px';
   });
   $('volLabel').textContent = Math.round(vol * 100);
+  $('volMark').style.transform = 'rotate(' + (-120 + vol * 240) + 'deg)';
+  $('volMark').style.transformOrigin = '50% 34px';
   $('seek').addEventListener('input', function(){
     if (audio.duration) audio.currentTime = (this.value / 1000) * audio.duration;
   });
-  audio.addEventListener('play', function(){ $('playGlyph').textContent = '⏸'; $('stateLabel').textContent = '再生中'; if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
-  audio.addEventListener('pause', function(){ $('playGlyph').textContent = '▶'; $('stateLabel').textContent = '一時停止'; savePos(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
+  audio.addEventListener('play', function(){ $('playGlyph').textContent = '⏸'; $('stateLabel').textContent = '再生中'; $('grille').classList.add('grille-live'); renderList(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
+  audio.addEventListener('pause', function(){ $('playGlyph').textContent = '▶'; $('stateLabel').textContent = '一時停止'; $('grille').classList.remove('grille-live'); savePos(); renderList(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
   audio.addEventListener('timeupdate', function(){
     if (audio.duration) {
       $('seek').value = Math.round((audio.currentTime / audio.duration) * 1000);
       $('cur').textContent = fmt(audio.currentTime);
-      $('remain').textContent = '-' + fmt(audio.duration - audio.currentTime);
+      $('total').textContent = fmt(audio.duration);
       if ('mediaSession' in navigator && navigator.mediaSession.setPositionState) {
         try { navigator.mediaSession.setPositionState({ duration: audio.duration, position: audio.currentTime, playbackRate: audio.playbackRate }); } catch(e) {}
       }
@@ -298,7 +416,7 @@
         } else if (episodes.length) {
           current = 0; audio.src = episodes[0].file;
         }
-        updateDial(); renderList();
+        renderTicks(); updateDial(); renderList();
         if (manual) {
           btn.textContent = (before && episodes.length && episodes[0].slug !== before) ? '新しい回を追加しました' : '最新です（' + episodes.length + '件）';
           setTimeout(function(){ btn.textContent = '⟳ 最新を読み込む'; btn.disabled = false; }, 2200);
