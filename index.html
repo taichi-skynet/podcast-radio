@@ -106,8 +106,8 @@
   .band-labels { position: relative; height: 15px; margin-top: 3px; overflow: hidden; }
   .band-labels span { position: absolute; top: 1px; transform-origin: 0 0; transform: rotate(-18deg); font-size: 7.5px; color: #cdbf9f; font-weight: 700; white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .dial-needle { transition: none; } }
-  .seek-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-  .seek-row .tm { font-size: 11px; color: #cdbf9f; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .seek-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .seek-row .tm { font-size: 11px; color: #cdbf9f; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .seek-row input[type=range] { flex: 1; min-width: 0; accent-color: var(--radio-gold); height: 24px; }
   /* ===== 操作部 ===== */
   .controls { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-top: 12px; }
@@ -214,7 +214,7 @@
             <div class="band-labels" id="bandLabels"></div>
             <div class="seek-row">
               <span class="tm" id="cur">0:00</span>
-              <input type="range" id="seek" min="0" max="1000" value="0" aria-label="再生位置">
+              <input type="range" id="seek" min="0" max="0" step="1" value="0" aria-label="再生位置" disabled>
               <span class="tm" id="total">0:00</span>
             </div>
           </div>
@@ -254,7 +254,7 @@
 (function(){
   var audio = document.getElementById('player');
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
-  var PAGE_VERSION = 'layout-20261225-4';
+  var PAGE_VERSION = 'layout-20261225-5';
   var episodes = [], current = -1, speeds = [1, 1.25, 1.5, 2, 0.75], speedIdx = 0;
   var sleeps = [0, 15, 30, 45, 60], sleepIdx = 0, sleepTimer = null;
   var POS_KEY = 'podcast-radio-pos', VOL_KEY = 'podcast-radio-vol';
@@ -315,6 +315,8 @@
     $('nowTitle').textContent = ep.title;
     $('nowDate').textContent = fullDate(ep);
     $('needle').style.left = scalePos(current) + '%';
+    var sk = $('seek'); sk.max = ep.duration || 0; sk.value = Math.floor(pos[ep.slug] || 0); sk.disabled = !ep.duration;
+    $('total').textContent = fmt(ep.duration);
     if ('mediaSession' in navigator) {
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
@@ -336,6 +338,7 @@
     var startAt = pos[ep.slug] || 0;
     var onMeta = function(){
       audio.removeEventListener('loadedmetadata', onMeta);
+      var sk = $('seek'); sk.disabled = false; sk.max = Math.floor(audio.duration) || ep.duration || 0;
       if (startAt > 0 && startAt < audio.duration - 10) audio.currentTime = startAt;
       if (autoplay) audio.play();
     };
@@ -378,13 +381,13 @@
   $('volMark').style.transform = 'rotate(' + (-120 + vol * 240) + 'deg)';
   $('volMark').style.transformOrigin = '50% 34px';
   $('seek').addEventListener('input', function(){
-    if (audio.duration) audio.currentTime = (this.value / 1000) * audio.duration;
+    if (audio.duration) { audio.currentTime = Number(this.value); $('cur').textContent = fmt(audio.currentTime); }
   });
   audio.addEventListener('play', function(){ $('playGlyph').textContent = '⏸'; $('grille').classList.add('grille-live'); renderList(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
   audio.addEventListener('pause', function(){ $('playGlyph').textContent = '▶'; $('grille').classList.remove('grille-live'); savePos(); renderList(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
   audio.addEventListener('timeupdate', function(){
     if (audio.duration) {
-      $('seek').value = Math.round((audio.currentTime / audio.duration) * 1000);
+      $('seek').value = Math.floor(audio.currentTime);
       $('cur').textContent = fmt(audio.currentTime);
       $('total').textContent = fmt(audio.duration);
       if ('mediaSession' in navigator && navigator.mediaSession.setPositionState) {
