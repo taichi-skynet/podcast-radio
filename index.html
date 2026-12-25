@@ -257,6 +257,7 @@
 (function(){
   var audio = document.getElementById('player');
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
+  var PAGE_VERSION = 'layout-20261225-3';
   var episodes = [], current = -1, speeds = [1, 1.25, 1.5, 2, 0.75], speedIdx = 0;
   var sleeps = [0, 15, 30, 45, 60], sleepIdx = 0, sleepTimer = null;
   var POS_KEY = 'podcast-radio-pos', VOL_KEY = 'podcast-radio-vol';
@@ -419,6 +420,10 @@
     return fetch('episodes.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ return r.json(); })
       .then(function(data){
+        if (data.pageVersion && data.pageVersion !== PAGE_VERSION) {
+          var vk = 'pr-ver-' + data.pageVersion;
+          try { if (!sessionStorage.getItem(vk)) { sessionStorage.setItem(vk, '1'); location.reload(); return; } } catch(e) {}
+        }
         var before = episodes.length ? episodes[0].slug : null;
         var curSlug = current >= 0 && episodes[current] ? episodes[current].slug : null;
         episodes = data.episodes || [];
