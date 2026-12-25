@@ -82,11 +82,11 @@
   .screw-tr { top: 6px; right: 6px; transform: rotate(103deg); }
   .screw-bl { bottom: 6px; left: 6px; transform: rotate(67deg); }
   .screw-br { bottom: 6px; right: 6px; transform: rotate(148deg); }
-  .top-row { display: flex; gap: 10px; align-items: flex-start; }
+  .top-row { display: flex; gap: 10px; align-items: center; }
   .top-row .dial-face { flex: 1; min-width: 0; margin-top: 0; }
   /* ===== ダイヤル窓 ===== */
   .dial-face {
-    border-radius: 12px; padding: 12px 14px 10px; position: relative;
+    border-radius: 12px; padding: 10px 12px 8px; position: relative;
     background:
       radial-gradient(120% 60% at 50% 0%, rgba(255,176,84,.22), rgba(255,176,84,0) 55%),
       linear-gradient(180deg, #3b332a 0%, #2a241c 55%, #211c16 100%);
@@ -103,14 +103,12 @@
   .dial-band .tick.major::before { height: 18px; width: 2px; background: rgba(90,45,5,.8); }
   .dial-needle { position: absolute; top: 4px; width: 2.5px; height: 30px; margin-left: -1.25px; background: var(--radio-needle);
     box-shadow: 0 0 7px rgba(195,63,46,.95), 0 0 2px rgba(195,63,46,.9); left: 0%; transition: left .5s ease; pointer-events: none; }
-  .band-labels { position: relative; height: 13px; margin-top: 2px; }
-  .band-labels span { position: absolute; transform: translateX(-50%); font-size: 8.5px; color: #cdbf9f; font-weight: 700; white-space: nowrap; }
+  .band-labels { position: relative; height: 15px; margin-top: 3px; overflow: hidden; }
+  .band-labels span { position: absolute; top: 1px; transform-origin: 0 0; transform: rotate(-18deg); font-size: 7.5px; color: #cdbf9f; font-weight: 700; white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .dial-needle { transition: none; } }
-  .seek-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .seek-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
   .seek-row .tm { font-size: 11px; color: #cdbf9f; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .seek-row input[type=range] { flex: 1; accent-color: var(--radio-gold); height: 24px; }
-  .state-row { display: flex; justify-content: flex-end; margin-top: 1px; }
-  .state-row span { font-size: 10.5px; color: #d8b878; letter-spacing: .12em; font-weight: 700; }
+  .seek-row input[type=range] { flex: 1; min-width: 0; accent-color: var(--radio-gold); height: 24px; }
   /* ===== 操作部 ===== */
   .controls { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-top: 12px; }
   .preset-row-full { display: flex; gap: 5px; margin-top: 12px; }
@@ -142,7 +140,7 @@
   .preset-gold.on { background: linear-gradient(180deg, #b98d1e, #97771a); box-shadow: inset 0 2px 6px rgba(60,42,4,.55); color: #2e2104; }
   /* ===== スピーカーグリル ===== */
   .radio-grille {
-    margin-top: 14px; height: 128px; border-radius: 16px; border: 2px solid #878e90; position: relative; overflow: hidden;
+    margin-top: 12px; height: 128px; border-radius: 16px; border: 2px solid #878e90; position: relative; overflow: hidden;
     background:
       repeating-linear-gradient(90deg, rgba(216,220,221,.28) 0 3px, rgba(0,0,0,0) 3px 12px),
       repeating-linear-gradient(45deg, rgba(216,220,221,.10) 0 2px, rgba(0,0,0,0) 2px 11px),
@@ -219,7 +217,6 @@
               <input type="range" id="seek" min="0" max="1000" value="0" aria-label="再生位置">
               <span class="tm" id="total">0:00</span>
             </div>
-            <div class="state-row"><span id="stateLabel">停止中</span></div>
           </div>
           <div class="knob-wrap">
             <button class="knob-gold" id="volKnob" aria-label="音量"><span class="mark" id="volMark"></span><span style="font-size:18px;">♪</span></button>
@@ -235,8 +232,8 @@
           <button class="preset-gold" id="fwd30" aria-label="30秒進む">+30秒</button>
           <button class="preset-gold" id="nextBtn" aria-label="次のエピソード">⏭</button>
         </div>
-        <div class="radio-grille" id="grille"><span class="grille-brand">MORNING PODCAST RADIO</span></div>
       </div>
+      <div class="radio-grille" id="grille"><span class="grille-brand">MORNING PODCAST RADIO</span></div>
       <div class="radio-feet"><i></i><i></i></div>
     </div>
 
@@ -257,7 +254,7 @@
 (function(){
   var audio = document.getElementById('player');
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
-  var PAGE_VERSION = 'layout-20261225-3';
+  var PAGE_VERSION = 'layout-20261225-4';
   var episodes = [], current = -1, speeds = [1, 1.25, 1.5, 2, 0.75], speedIdx = 0;
   var sleeps = [0, 15, 30, 45, 60], sleepIdx = 0, sleepTimer = null;
   var POS_KEY = 'podcast-radio-pos', VOL_KEY = 'podcast-radio-vol';
@@ -270,27 +267,26 @@
   function fullDate(ep){ try { var p = ep.date.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return (+p[1]) + '月' + (+p[2]) + '日（' + '日月火水木金土'[d.getDay()] + '）'; } catch(e) { return ep.dateLabel; } }
   function savePos(){ if (current >= 0 && episodes[current]) { pos[episodes[current].slug] = audio.currentTime; try { localStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch(e) {} } }
 
+  function scalePos(i){
+    var n = episodes.length;
+    return n <= 1 ? 50 : (1 - i / (n - 1)) * 100;
+  }
   function renderTicks(){
     var band = $('dialBand');
     band.querySelectorAll('.tick').forEach(function(t){ t.remove(); });
     var labels = $('bandLabels'); labels.innerHTML = '';
-    var n = episodes.length;
     episodes.forEach(function(ep, i){
-      var leftPct = (n <= 1 ? 50 : (i / (n - 1)) * 100);
+      var leftPct = scalePos(i);
       var b = document.createElement('button');
       b.className = 'tick' + (i % 5 === 0 ? ' major' : '');
       b.style.left = leftPct + '%';
       b.setAttribute('aria-label', ep.title);
       b.addEventListener('click', function(){ select(i, true); });
       band.appendChild(b);
-      if (i % 5 === 0 || i === n - 1) {
-        var s = document.createElement('span');
-        s.textContent = ep.dateLabel;
-        s.style.left = 'calc(' + leftPct + '% )';
-        if (i === 0) s.style.transform = 'translateX(0)';
-        if (i === n - 1) s.style.transform = 'translateX(-100%)';
-        labels.appendChild(s);
-      }
+      var s = document.createElement('span');
+      s.textContent = ep.dateLabel;
+      s.style.left = leftPct + '%';
+      labels.appendChild(s);
     });
   }
   function renderList(){
@@ -318,8 +314,7 @@
     var ep = episodes[current];
     $('nowTitle').textContent = ep.title;
     $('nowDate').textContent = fullDate(ep);
-    var n = episodes.length;
-    $('needle').style.left = (n <= 1 ? 50 : (current / (n - 1)) * 100) + '%';
+    $('needle').style.left = scalePos(current) + '%';
     if ('mediaSession' in navigator) {
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
@@ -385,8 +380,8 @@
   $('seek').addEventListener('input', function(){
     if (audio.duration) audio.currentTime = (this.value / 1000) * audio.duration;
   });
-  audio.addEventListener('play', function(){ $('playGlyph').textContent = '⏸'; $('stateLabel').textContent = '再生中'; $('grille').classList.add('grille-live'); renderList(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
-  audio.addEventListener('pause', function(){ $('playGlyph').textContent = '▶'; $('stateLabel').textContent = '一時停止'; $('grille').classList.remove('grille-live'); savePos(); renderList(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
+  audio.addEventListener('play', function(){ $('playGlyph').textContent = '⏸'; $('grille').classList.add('grille-live'); renderList(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
+  audio.addEventListener('pause', function(){ $('playGlyph').textContent = '▶'; $('grille').classList.remove('grille-live'); savePos(); renderList(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
   audio.addEventListener('timeupdate', function(){
     if (audio.duration) {
       $('seek').value = Math.round((audio.currentTime / audio.duration) * 1000);
