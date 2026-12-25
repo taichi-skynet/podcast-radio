@@ -1,7 +1,15 @@
 {
- "generatedAt": "2026-12-26T03:27:38.731304+09:00",
+ "generatedAt": "2026-12-26T05:02:55.483903+09:00",
  "pageVersion": "layout-20261225-6",
  "episodes": [
+  {
+   "slug": "1226daily-niche-deep-dive-gem-1fc4acb1-2026-12-25",
+   "title": "[12月26日]Daily Niche Deep Dive 宇宙線ソフトエラー【Gem】",
+   "date": "2026-12-25",
+   "dateLabel": "12/25",
+   "duration": 411,
+   "file": "audio/1226daily-niche-deep-dive-gem-1fc4acb1-2026-12-25.mp3"
+  },
   {
    "slug": "20261225-duet-2026-12-25",
    "title": "[12月25日]ニュースポッドキャスト Duet版【Due】",
@@ -233,14 +241,6 @@
    "dateLabel": "12/18",
    "duration": 433,
    "file": "audio/daily-niche-deep-dive1218supermeta-948fadef-2026-12-18.mp3"
-  },
-  {
-   "slug": "daily-niche-deep-dive1217mac-d321d357-2026-12-18",
-   "title": "[12月17日]Daily Niche Deep Dive Macのメニューバーとフィッツの法則【Gem】",
-   "date": "2026-12-18",
-   "dateLabel": "12/18",
-   "duration": 433,
-   "file": "audio/daily-niche-deep-dive1217mac-d321d357-2026-12-18.mp3"
   }
  ]
 }
