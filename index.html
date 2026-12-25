@@ -86,7 +86,7 @@
   .top-row .dial-face { flex: 1; min-width: 0; margin-top: 0; }
   /* ===== ダイヤル窓 ===== */
   .dial-face {
-    border-radius: 12px; padding: 10px 12px 8px; position: relative;
+    border-radius: 12px; padding: 10px 12px 8px; position: relative; overflow: hidden;
     background:
       radial-gradient(120% 60% at 50% 0%, rgba(255,176,84,.22), rgba(255,176,84,0) 55%),
       linear-gradient(180deg, #3b332a 0%, #2a241c 55%, #211c16 100%);
@@ -96,15 +96,18 @@
   .dial-face .now { display: block; width: 100%; font-size: 13px; font-weight: 700; line-height: 1.5; white-space: normal; line-break: strict; word-break: normal; overflow-wrap: anywhere; color: #f7efdb; min-height: 1.5em; }
   @media (min-width: 640px) { .dial-face .now { font-size: 14px; } }
   .dial-face .date-row { text-align: right; font-size: 11px; color: #cdbf9f; margin-top: 3px; }
-  .dial-band { position: relative; height: 40px; margin-top: 8px; border-radius: 5px; overflow: hidden;
-    background: linear-gradient(180deg, #eda95f, #d98a4a); box-shadow: inset 0 2px 5px rgba(120,60,10,.5), inset 0 -1px 0 rgba(255,230,180,.5); }
-  .dial-band .tick { position: absolute; top: 0; bottom: 0; width: 32px; margin-left: -16px; background: none; border: none; cursor: pointer; padding: 0; }
-  .dial-band .tick::before { content: ""; position: absolute; left: 50%; top: 5px; width: 1.5px; height: 12px; margin-left: -0.75px; background: rgba(90,45,5,.55); }
-  .dial-band .tick.major::before { height: 18px; width: 2px; background: rgba(90,45,5,.8); }
-  .dial-needle { position: absolute; top: 4px; width: 2.5px; height: 30px; margin-left: -1.25px; background: var(--radio-needle);
-    box-shadow: 0 0 7px rgba(195,63,46,.95), 0 0 2px rgba(195,63,46,.9); left: 0%; transition: left .5s ease; pointer-events: none; }
-  .band-labels { position: relative; height: 15px; margin-top: 3px; overflow: hidden; }
-  .band-labels span { position: absolute; top: 1px; transform-origin: 0 0; transform: rotate(-18deg); font-size: 7.5px; color: #cdbf9f; font-weight: 700; white-space: nowrap; }
+  .dial-scale { position: relative; height: 40px; margin-top: 8px; }
+  .dial-band { position: absolute; left: 0; right: 0; top: 13px; height: 2px; border-radius: 4px;
+    background: linear-gradient(90deg, rgba(217,138,74,0), #d98a4a 12%, #eda95f 50%, #d98a4a 88%, rgba(217,138,74,0));
+    box-shadow: 0 1px 0 rgba(0,0,0,0.6); }
+  .tickbtn { position: absolute; top: 0; width: 32px; height: 40px; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; background: none; border: none; padding: 0; cursor: pointer; }
+  .tickbtn .tick { display: block; width: 3px; height: 13px; border-radius: 4px; background: #b6ad94; flex: none; }
+  .tickbtn.active .tick { height: 18px; background: #e8cd6a; }
+  .tickbtn .tlabel { margin-top: 2px; font-size: 10px; line-height: 1; font-variant-numeric: tabular-nums; color: #a79d83; white-space: nowrap; }
+  .tickbtn.active .tlabel { font-weight: 700; color: #e8cd6a; }
+  .dial-needle { position: absolute; top: -2px; width: 2.5px; height: 30px; transform: translateX(-50%); border-radius: 4px; background: var(--radio-needle);
+    box-shadow: 0 0 6px rgba(195,63,46,0.8); left: 94%; transition: left .5s ease; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) { .dial-needle { transition: none; } }
   .seek-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
   .seek-row .tm { font-size: 11px; color: #cdbf9f; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -210,8 +213,7 @@
           <div class="dial-face">
             <div class="now" id="nowTitle">エピソードを選んでください</div>
             <div class="date-row"><span id="nowDate">—</span></div>
-            <div class="dial-band" id="dialBand"><div class="dial-needle" id="needle"></div></div>
-            <div class="band-labels" id="bandLabels"></div>
+            <div class="dial-scale" id="dialScale"><div class="dial-band"></div><div class="dial-needle" id="needle"></div></div>
             <div class="seek-row">
               <span class="tm" id="cur">0:00</span>
               <input type="range" id="seek" min="0" max="0" step="1" value="0" aria-label="再生位置" disabled>
@@ -254,7 +256,7 @@
 (function(){
   var audio = document.getElementById('player');
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
-  var PAGE_VERSION = 'layout-20261225-5';
+  var PAGE_VERSION = 'layout-20261225-6';
   var episodes = [], current = -1, speeds = [1, 1.25, 1.5, 2, 0.75], speedIdx = 0;
   var sleeps = [0, 15, 30, 45, 60], sleepIdx = 0, sleepTimer = null;
   var POS_KEY = 'podcast-radio-pos', VOL_KEY = 'podcast-radio-vol';
@@ -269,24 +271,19 @@
 
   function scalePos(i){
     var n = episodes.length;
-    return n <= 1 ? 50 : (1 - i / (n - 1)) * 100;
+    return n <= 1 ? 50 : 6 + (1 - i / (n - 1)) * 88;
   }
   function renderTicks(){
-    var band = $('dialBand');
-    band.querySelectorAll('.tick').forEach(function(t){ t.remove(); });
-    var labels = $('bandLabels'); labels.innerHTML = '';
+    var scale = $('dialScale');
+    scale.querySelectorAll('.tickbtn').forEach(function(t){ t.remove(); });
     episodes.forEach(function(ep, i){
-      var leftPct = scalePos(i);
       var b = document.createElement('button');
-      b.className = 'tick' + (i % 5 === 0 ? ' major' : '');
-      b.style.left = leftPct + '%';
-      b.setAttribute('aria-label', ep.title);
+      b.className = 'tickbtn' + (i === current ? ' active' : '');
+      b.style.left = scalePos(i) + '%';
+      b.setAttribute('aria-label', ep.title + 'を選局');
+      b.innerHTML = '<span class="tick"></span><span class="tlabel">' + ep.dateLabel + '</span>';
       b.addEventListener('click', function(){ select(i, true); });
-      band.appendChild(b);
-      var s = document.createElement('span');
-      s.textContent = ep.dateLabel;
-      s.style.left = leftPct + '%';
-      labels.appendChild(s);
+      scale.appendChild(b);
     });
   }
   function renderList(){
@@ -315,6 +312,7 @@
     $('nowTitle').textContent = ep.title;
     $('nowDate').textContent = fullDate(ep);
     $('needle').style.left = scalePos(current) + '%';
+    renderTicks();
     var sk = $('seek'); sk.max = ep.duration || 0; sk.value = Math.floor(pos[ep.slug] || 0); sk.disabled = !ep.duration;
     $('total').textContent = fmt(ep.duration);
     if ('mediaSession' in navigator) {
