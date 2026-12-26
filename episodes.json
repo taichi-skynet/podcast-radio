@@ -1,7 +1,16 @@
 {
- "generatedAt": "2026-12-27T03:27:37.736336+09:00",
+ "generatedAt": "2026-12-27T05:02:55.257058+09:00",
  "pageVersion": "layout-20261226-3",
  "episodes": [
+  {
+   "slug": "1227daily-niche-deep-dive-gem-19f68637-2026-12-26",
+   "title": "[12月27日]Daily Niche Deep Dive 視覚補正【Gem】",
+   "series": "Daily Niche Deep Dive",
+   "date": "2026-12-26",
+   "dateLabel": "12/26",
+   "duration": 441,
+   "file": "audio/1227daily-niche-deep-dive-gem-19f68637-2026-12-26.mp3"
+  },
   {
    "slug": "20261226-duet-2026-12-26",
    "title": "[12月26日]ニュースポッドキャスト Duet版【Due】",
@@ -262,15 +271,6 @@
    "dateLabel": "12/19",
    "duration": 463,
    "file": "audio/daily-niche-deep-dive1219nand-4d0f36be-2026-12-19.mp3"
-  },
-  {
-   "slug": "20261219-duet-2026-12-19",
-   "title": "[12月19日]ニュースポッドキャスト Duet版【Due】",
-   "series": "Duet版",
-   "date": "2026-12-19",
-   "dateLabel": "12/19",
-   "duration": 1047,
-   "file": "audio/20261219-duet-2026-12-19.mp3"
   }
  ]
 }
