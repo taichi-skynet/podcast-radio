@@ -256,7 +256,7 @@
 (function(){
   var audio = document.getElementById('player');
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
-  var PAGE_VERSION = 'layout-20261225-6';
+  var PAGE_VERSION = 'layout-20261226-1';
   var episodes = [], current = -1, speeds = [1, 1.25, 1.5, 2, 0.75], speedIdx = 0;
   var sleeps = [0, 15, 30, 45, 60], sleepIdx = 0, sleepTimer = null;
   var POS_KEY = 'podcast-radio-pos', VOL_KEY = 'podcast-radio-vol';
@@ -281,7 +281,8 @@
       b.className = 'tickbtn' + (i === current ? ' active' : '');
       b.style.left = scalePos(i) + '%';
       b.setAttribute('aria-label', ep.title + 'を選局');
-      b.innerHTML = '<span class="tick"></span><span class="tlabel">' + ep.dateLabel + '</span>';
+      var showLabel = (i === current) || (i % 5 === 0) || (i === episodes.length - 1);
+      b.innerHTML = '<span class="tick"></span><span class="tlabel">' + (showLabel ? ep.dateLabel : '') + '</span>';
       b.addEventListener('click', function(){ select(i, true); });
       scale.appendChild(b);
     });
