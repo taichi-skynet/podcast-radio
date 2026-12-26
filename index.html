@@ -145,9 +145,9 @@
   .radio-grille {
     margin-top: 12px; height: 128px; border-radius: 16px; border: 2px solid #878e90; position: relative; overflow: hidden;
     background:
-      repeating-linear-gradient(90deg, rgba(216,220,221,.28) 0 3px, rgba(0,0,0,0) 3px 12px),
-      repeating-linear-gradient(45deg, rgba(216,220,221,.10) 0 2px, rgba(0,0,0,0) 2px 11px),
-      repeating-linear-gradient(-45deg, rgba(216,220,221,.10) 0 2px, rgba(0,0,0,0) 2px 11px),
+      repeating-linear-gradient(90deg, rgba(216,220,221,.45) 0 5px, rgba(0,0,0,0) 5px 26px),
+      repeating-linear-gradient(45deg, rgba(216,220,221,.05) 0 2px, rgba(0,0,0,0) 2px 22px),
+      repeating-linear-gradient(-45deg, rgba(216,220,221,.05) 0 2px, rgba(0,0,0,0) 2px 22px),
       linear-gradient(180deg, #2b2f31, #232628);
     box-shadow: inset 0 3px 10px rgba(0,0,0,.65), inset 0 -1px 0 rgba(255,255,255,.14);
     display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px;
@@ -221,18 +221,18 @@
             </div>
           </div>
           <div class="knob-wrap">
-            <button class="knob-gold" id="volKnob" aria-label="音量"><span class="mark" id="volMark"></span><span style="font-size:18px;">♪</span></button>
+            <button class="knob-gold" id="volKnob" aria-label="音量"><span class="mark" id="volMark"></span></button>
             <div class="knob-label">VOL <span id="volLabel">90</span></div>
           </div>
         </div>
         <div class="preset-row-full">
-          <button class="preset-gold" id="prevBtn" aria-label="前のエピソード">⏮</button>
+          <button class="preset-gold" id="prevBtn" aria-label="前のエピソード"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle;"><path d="M7 5h2.5v14H7zM19 5v14L10 12z" fill="#43330d"/></svg></button>
           <button class="preset-gold" id="back30" aria-label="30秒戻る">−30秒</button>
           <button class="preset-gold" id="preset1" aria-label="プリセット1">1</button>
           <button class="preset-gold" id="preset2" aria-label="プリセット2">2</button>
           <button class="preset-gold" id="preset3" aria-label="プリセット3">3</button>
           <button class="preset-gold" id="fwd30" aria-label="30秒進む">+30秒</button>
-          <button class="preset-gold" id="nextBtn" aria-label="次のエピソード">⏭</button>
+          <button class="preset-gold" id="nextBtn" aria-label="次のエピソード"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle;"><path d="M14.5 5H17v14h-2.5zM5 5v14l9-7z" fill="#43330d"/></svg></button>
         </div>
       </div>
       <div class="radio-grille" id="grille"><span class="grille-brand">MORNING PODCAST RADIO</span></div>
@@ -241,8 +241,8 @@
 
     <div class="pill-row">
       <button class="pill" id="speedBtn">速度 1×</button>
-      <button class="pill" id="sleepBtn">タイマー OFF</button>
-      <button class="pill pill-accent" id="reloadBtn">⟳ 最新を読み込む</button>
+      <button class="pill" id="sleepBtn">スリープタイマー OFF</button>
+      <button class="pill pill-accent" id="reloadBtn">新しいエピソードを取り込む</button>
     </div>
 
     <h2 class="list-title">番組表</h2>
@@ -256,7 +256,7 @@
 (function(){
   var audio = document.getElementById('player');
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
-  var PAGE_VERSION = 'layout-20261226-1';
+  var PAGE_VERSION = 'layout-20261226-2';
   var episodes = [], current = -1, speeds = [1, 1.25, 1.5, 2, 0.75], speedIdx = 0;
   var sleeps = [0, 15, 30, 45, 60], sleepIdx = 0, sleepTimer = null;
   var POS_KEY = 'podcast-radio-pos', VOL_KEY = 'podcast-radio-vol';
@@ -294,7 +294,7 @@
       var left = pos[ep.slug] || 0;
       var resume = left > 15 && ep.duration && left < ep.duration - 15 ? ' ・ <span class="resume">途中 ' + fmt(left) + ' から</span>' : '';
       var glyph = (i === current && !audio.paused) ? '⏸' : '▶';
-      b.innerHTML = '<span class="playball">' + glyph + '</span><span class="meta"><span class="t">' + ep.title + '</span><div class="sub">' + fullDate(ep) + ' ・ ' + fmt(ep.duration) + resume + '</div></span>';
+      b.innerHTML = '<span class="playball">' + glyph + '</span><span class="meta"><span class="t">' + ep.title + '</span><div class="sub">' + fullDate(ep) + (ep.series ? ' ・ ' + ep.series : '') + ' ・ ' + fmt(ep.duration) + resume + '</div></span>';
       b.addEventListener('click', function(){ select(i, true); });
       list.appendChild(b);
     });
@@ -364,7 +364,7 @@
     sleepIdx = (sleepIdx + 1) % sleeps.length;
     if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = null; }
     var m = sleeps[sleepIdx];
-    $('sleepBtn').textContent = m ? ('タイマー ' + m + '分') : 'タイマー OFF';
+    $('sleepBtn').textContent = m ? ('スリープタイマー ' + m + '分') : 'スリープタイマー OFF';
     $('sleepBtn').classList.toggle('on', !!m);
     if (m) sleepTimer = setTimeout(function(){ audio.pause(); }, m * 60 * 1000);
   });
@@ -433,11 +433,11 @@
         renderTicks(); updateDial(); renderList();
         if (manual) {
           btn.textContent = (before && episodes.length && episodes[0].slug !== before) ? '新しい回を追加しました' : '最新です（' + episodes.length + '件）';
-          setTimeout(function(){ btn.textContent = '⟳ 最新を読み込む'; btn.disabled = false; }, 2200);
+          setTimeout(function(){ btn.textContent = '新しいエピソードを取り込む'; btn.disabled = false; }, 2200);
         }
       })
       .catch(function(){
-        if (manual) { btn.textContent = '読み込めませんでした'; setTimeout(function(){ btn.textContent = '⟳ 最新を読み込む'; btn.disabled = false; }, 2200); }
+        if (manual) { btn.textContent = '読み込めませんでした'; setTimeout(function(){ btn.textContent = '新しいエピソードを取り込む'; btn.disabled = false; }, 2200); }
         else $('nowTitle').textContent = 'エピソード一覧を読み込めませんでした';
       });
   }

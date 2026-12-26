@@ -1,6 +1,6 @@
 {
  "generatedAt": "2026-12-26T07:11:56.478482+09:00",
- "pageVersion": "layout-20261226-1",
+ "pageVersion": "layout-20261226-2",
  "episodes": [
   {
    "slug": "20261226-duet-2026-12-26",
@@ -8,7 +8,8 @@
    "date": "2026-12-26",
    "dateLabel": "12/26",
    "duration": 1170,
-   "file": "audio/20261226-duet-2026-12-26.mp3"
+   "file": "audio/20261226-duet-2026-12-26.mp3",
+   "series": "Duet版"
   },
   {
    "slug": "1226gem-73d3955f-2026-12-25",
@@ -16,7 +17,8 @@
    "date": "2026-12-25",
    "dateLabel": "12/25",
    "duration": 832,
-   "file": "audio/1226gem-73d3955f-2026-12-25.mp3"
+   "file": "audio/1226gem-73d3955f-2026-12-25.mp3",
+   "series": "モーニング・デイリー・ブリーフィング"
   },
   {
    "slug": "1226-381a2f55-2026-12-25",
@@ -24,7 +26,8 @@
    "date": "2026-12-25",
    "dateLabel": "12/25",
    "duration": 532,
-   "file": "audio/1226-381a2f55-2026-12-25.mp3"
+   "file": "audio/1226-381a2f55-2026-12-25.mp3",
+   "series": "朝のニュースまとめ"
   },
   {
    "slug": "1226daily-niche-deep-dive-gem-1fc4acb1-2026-12-25",
@@ -32,7 +35,8 @@
    "date": "2026-12-25",
    "dateLabel": "12/25",
    "duration": 411,
-   "file": "audio/1226daily-niche-deep-dive-gem-1fc4acb1-2026-12-25.mp3"
+   "file": "audio/1226daily-niche-deep-dive-gem-1fc4acb1-2026-12-25.mp3",
+   "series": "Daily Niche Deep Dive"
   },
   {
    "slug": "20261225-duet-2026-12-25",
@@ -40,7 +44,8 @@
    "date": "2026-12-25",
    "dateLabel": "12/25",
    "duration": 1253,
-   "file": "audio/20261225-duet-2026-12-25.mp3"
+   "file": "audio/20261225-duet-2026-12-25.mp3",
+   "series": "Duet版"
   },
   {
    "slug": "1225-4b690fe8-2026-12-24",
@@ -48,7 +53,8 @@
    "date": "2026-12-24",
    "dateLabel": "12/24",
    "duration": 606,
-   "file": "audio/1225-4b690fe8-2026-12-24.mp3"
+   "file": "audio/1225-4b690fe8-2026-12-24.mp3",
+   "series": "朝のニュースまとめ"
   },
   {
    "slug": "1225gem-507640be-2026-12-24",
@@ -56,7 +62,8 @@
    "date": "2026-12-24",
    "dateLabel": "12/24",
    "duration": 795,
-   "file": "audio/1225gem-507640be-2026-12-24.mp3"
+   "file": "audio/1225gem-507640be-2026-12-24.mp3",
+   "series": "モーニング・デイリー・ブリーフィング"
   },
   {
    "slug": "1225daily-niche-deep-dive-2997fpsgem-a79b092c-2026-12-24",
@@ -64,7 +71,8 @@
    "date": "2026-12-24",
    "dateLabel": "12/24",
    "duration": 552,
-   "file": "audio/1225daily-niche-deep-dive-2997fpsgem-a79b092c-2026-12-24.mp3"
+   "file": "audio/1225daily-niche-deep-dive-2997fpsgem-a79b092c-2026-12-24.mp3",
+   "series": "Daily Niche Deep Dive"
   },
   {
    "slug": "20261224-duet-2026-12-24",
@@ -72,7 +80,8 @@
    "date": "2026-12-24",
    "dateLabel": "12/24",
    "duration": 1242,
-   "file": "audio/20261224-duet-2026-12-24.mp3"
+   "file": "audio/20261224-duet-2026-12-24.mp3",
+   "series": "Duet版"
   },
   {
    "slug": "1224gem-58784339-2026-12-23",
@@ -80,7 +89,8 @@
    "date": "2026-12-23",
    "dateLabel": "12/23",
    "duration": 744,
-   "file": "audio/1224gem-58784339-2026-12-23.mp3"
+   "file": "audio/1224gem-58784339-2026-12-23.mp3",
+   "series": "モーニング・デイリー・ブリーフィング"
   },
   {
    "slug": "1224-53ad4a28-2026-12-23",
@@ -88,7 +98,8 @@
    "date": "2026-12-23",
    "dateLabel": "12/23",
    "duration": 521,
-   "file": "audio/1224-53ad4a28-2026-12-23.mp3"
+   "file": "audio/1224-53ad4a28-2026-12-23.mp3",
+   "series": "朝のニュースまとめ"
   },
   {
    "slug": "1224daily-niche-deep-dive-158llmgem-19aaebaa-2026-12-23",
@@ -96,7 +107,8 @@
    "date": "2026-12-23",
    "dateLabel": "12/23",
    "duration": 521,
-   "file": "audio/1224daily-niche-deep-dive-158llmgem-19aaebaa-2026-12-23.mp3"
+   "file": "audio/1224daily-niche-deep-dive-158llmgem-19aaebaa-2026-12-23.mp3",
+   "series": "Daily Niche Deep Dive"
   },
   {
    "slug": "20261223-duet-2026-12-23",
@@ -104,7 +116,8 @@
    "date": "2026-12-23",
    "dateLabel": "12/23",
    "duration": 1114,
-   "file": "audio/20261223-duet-2026-12-23.mp3"
+   "file": "audio/20261223-duet-2026-12-23.mp3",
+   "series": "Duet版"
   },
   {
    "slug": "1223-fbe8cd8d-2026-12-22",
@@ -112,7 +125,8 @@
    "date": "2026-12-22",
    "dateLabel": "12/22",
    "duration": 675,
-   "file": "audio/1223-fbe8cd8d-2026-12-22.mp3"
+   "file": "audio/1223-fbe8cd8d-2026-12-22.mp3",
+   "series": "朝のニュースまとめ"
   },
   {
    "slug": "1223gem-78e16df7-2026-12-22",
@@ -120,7 +134,8 @@
    "date": "2026-12-22",
    "dateLabel": "12/22",
    "duration": 791,
-   "file": "audio/1223gem-78e16df7-2026-12-22.mp3"
+   "file": "audio/1223gem-78e16df7-2026-12-22.mp3",
+   "series": "モーニング・デイリー・ブリーフィング"
   },
   {
    "slug": "1223daily-niche-deep-dive-gem-d4fc5ebf-2026-12-22",
@@ -128,7 +143,8 @@
    "date": "2026-12-22",
    "dateLabel": "12/22",
    "duration": 478,
-   "file": "audio/1223daily-niche-deep-dive-gem-d4fc5ebf-2026-12-22.mp3"
+   "file": "audio/1223daily-niche-deep-dive-gem-d4fc5ebf-2026-12-22.mp3",
+   "series": "Daily Niche Deep Dive"
   },
   {
    "slug": "1222daily-niche-deep-dive-gem-2569700f-2026-12-22",
@@ -136,7 +152,8 @@
    "date": "2026-12-22",
    "dateLabel": "12/22",
    "duration": 455,
-   "file": "audio/1222daily-niche-deep-dive-gem-2569700f-2026-12-22.mp3"
+   "file": "audio/1222daily-niche-deep-dive-gem-2569700f-2026-12-22.mp3",
+   "series": "Daily Niche Deep Dive"
   },
   {
    "slug": "20261222-duet-2026-12-22",
@@ -144,7 +161,8 @@
    "date": "2026-12-22",
    "dateLabel": "12/22",
    "duration": 1090,
-   "file": "audio/20261222-duet-2026-12-22.mp3"
+   "file": "audio/20261222-duet-2026-12-22.mp3",
+   "series": "Duet版"
   },
   {
    "slug": "1222-a06dfea5-2026-12-21",
@@ -152,7 +170,8 @@
    "date": "2026-12-21",
    "dateLabel": "12/21",
    "duration": 616,
-   "file": "audio/1222-a06dfea5-2026-12-21.mp3"
+   "file": "audio/1222-a06dfea5-2026-12-21.mp3",
+   "series": "朝のニュースまとめ"
   },
   {
    "slug": "1221gem-b2e86bd8-2026-12-21",
@@ -160,7 +179,8 @@
    "date": "2026-12-21",
    "dateLabel": "12/21",
    "duration": 794,
-   "file": "audio/1221gem-b2e86bd8-2026-12-21.mp3"
+   "file": "audio/1221gem-b2e86bd8-2026-12-21.mp3",
+   "series": "モーニング・デイリー・ブリーフィング"
   },
   {
    "slug": "daily-niche-deep-dive1221crdt-7169ad55-2026-12-21",
@@ -168,7 +188,8 @@
    "date": "2026-12-21",
    "dateLabel": "12/21",
    "duration": 477,
-   "file": "audio/daily-niche-deep-dive1221crdt-7169ad55-2026-12-21.mp3"
+   "file": "audio/daily-niche-deep-dive1221crdt-7169ad55-2026-12-21.mp3",
+   "series": "Daily Niche Deep Dive"
   },
   {
    "slug": "20261221-duet-2026-12-21",
@@ -176,7 +197,8 @@
    "date": "2026-12-21",
    "dateLabel": "12/21",
    "duration": 1344,
-   "file": "audio/20261221-duet-2026-12-21.mp3"
+   "file": "audio/20261221-duet-2026-12-21.mp3",
+   "series": "Duet版"
   },
   {
    "slug": "20261220-cb523f68-2026-12-20",
@@ -184,7 +206,8 @@
    "date": "2026-12-20",
    "dateLabel": "12/20",
    "duration": 689,
-   "file": "audio/20261220-cb523f68-2026-12-20.mp3"
+   "file": "audio/20261220-cb523f68-2026-12-20.mp3",
+   "series": "朝のニュースまとめ"
   },
   {
    "slug": "20261221-3a57e460-2026-12-20",
@@ -192,7 +215,8 @@
    "date": "2026-12-20",
    "dateLabel": "12/20",
    "duration": 773,
-   "file": "audio/20261221-3a57e460-2026-12-20.mp3"
+   "file": "audio/20261221-3a57e460-2026-12-20.mp3",
+   "series": "モーニング・デイリー・ブリーフィング"
   },
   {
    "slug": "daily-niche-deep-dive1220newton-messagepadarm-16a65743-2026-12-20",
@@ -200,7 +224,8 @@
    "date": "2026-12-20",
    "dateLabel": "12/20",
    "duration": 460,
-   "file": "audio/daily-niche-deep-dive1220newton-messagepadarm-16a65743-2026-12-20.mp3"
+   "file": "audio/daily-niche-deep-dive1220newton-messagepadarm-16a65743-2026-12-20.mp3",
+   "series": "Daily Niche Deep Dive"
   },
   {
    "slug": "20261220-duet-2026-12-20",
@@ -208,7 +233,8 @@
    "date": "2026-12-20",
    "dateLabel": "12/20",
    "duration": 1117,
-   "file": "audio/20261220-duet-2026-12-20.mp3"
+   "file": "audio/20261220-duet-2026-12-20.mp3",
+   "series": "Duet版"
   },
   {
    "slug": "20261219-cfc98bd7-2026-12-19",
@@ -216,7 +242,8 @@
    "date": "2026-12-19",
    "dateLabel": "12/19",
    "duration": 655,
-   "file": "audio/20261219-cfc98bd7-2026-12-19.mp3"
+   "file": "audio/20261219-cfc98bd7-2026-12-19.mp3",
+   "series": "朝のニュースまとめ"
   },
   {
    "slug": "20261220-1b9b3053-2026-12-19",
@@ -224,7 +251,8 @@
    "date": "2026-12-19",
    "dateLabel": "12/19",
    "duration": 899,
-   "file": "audio/20261220-1b9b3053-2026-12-19.mp3"
+   "file": "audio/20261220-1b9b3053-2026-12-19.mp3",
+   "series": "モーニング・デイリー・ブリーフィング"
   },
   {
    "slug": "daily-niche-deep-dive1219nand-4d0f36be-2026-12-19",
@@ -232,7 +260,8 @@
    "date": "2026-12-19",
    "dateLabel": "12/19",
    "duration": 463,
-   "file": "audio/daily-niche-deep-dive1219nand-4d0f36be-2026-12-19.mp3"
+   "file": "audio/daily-niche-deep-dive1219nand-4d0f36be-2026-12-19.mp3",
+   "series": "Daily Niche Deep Dive"
   },
   {
    "slug": "20261219-duet-2026-12-19",
@@ -240,7 +269,8 @@
    "date": "2026-12-19",
    "dateLabel": "12/19",
    "duration": 1047,
-   "file": "audio/20261219-duet-2026-12-19.mp3"
+   "file": "audio/20261219-duet-2026-12-19.mp3",
+   "series": "Duet版"
   }
  ]
 }
