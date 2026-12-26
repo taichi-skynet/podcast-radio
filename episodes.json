@@ -1,276 +1,276 @@
 {
- "generatedAt": "2026-12-26T07:11:56.478482+09:00",
+ "generatedAt": "2026-12-27T03:27:37.736336+09:00",
  "pageVersion": "layout-20261226-3",
  "episodes": [
   {
    "slug": "20261226-duet-2026-12-26",
    "title": "[12月26日]ニュースポッドキャスト Duet版【Due】",
+   "series": "Duet版",
    "date": "2026-12-26",
    "dateLabel": "12/26",
    "duration": 1170,
-   "file": "audio/20261226-duet-2026-12-26.mp3",
-   "series": "Duet版"
+   "file": "audio/20261226-duet-2026-12-26.mp3"
   },
   {
    "slug": "1226gem-73d3955f-2026-12-25",
    "title": "[12月26日]モーニング・デイリー・ブリーフィング【Gem】",
+   "series": "モーニング・デイリー・ブリーフィング",
    "date": "2026-12-25",
    "dateLabel": "12/25",
    "duration": 832,
-   "file": "audio/1226gem-73d3955f-2026-12-25.mp3",
-   "series": "モーニング・デイリー・ブリーフィング"
+   "file": "audio/1226gem-73d3955f-2026-12-25.mp3"
   },
   {
    "slug": "1226-381a2f55-2026-12-25",
    "title": "[12月26日]朝のニュースまとめ【タチコマ】",
+   "series": "朝のニュースまとめ",
    "date": "2026-12-25",
    "dateLabel": "12/25",
    "duration": 532,
-   "file": "audio/1226-381a2f55-2026-12-25.mp3",
-   "series": "朝のニュースまとめ"
+   "file": "audio/1226-381a2f55-2026-12-25.mp3"
   },
   {
    "slug": "1226daily-niche-deep-dive-gem-1fc4acb1-2026-12-25",
    "title": "[12月26日]Daily Niche Deep Dive 宇宙線ソフトエラー【Gem】",
+   "series": "Daily Niche Deep Dive",
    "date": "2026-12-25",
    "dateLabel": "12/25",
    "duration": 411,
-   "file": "audio/1226daily-niche-deep-dive-gem-1fc4acb1-2026-12-25.mp3",
-   "series": "Daily Niche Deep Dive"
+   "file": "audio/1226daily-niche-deep-dive-gem-1fc4acb1-2026-12-25.mp3"
   },
   {
    "slug": "20261225-duet-2026-12-25",
    "title": "[12月25日]ニュースポッドキャスト Duet版【Due】",
+   "series": "Duet版",
    "date": "2026-12-25",
    "dateLabel": "12/25",
    "duration": 1253,
-   "file": "audio/20261225-duet-2026-12-25.mp3",
-   "series": "Duet版"
+   "file": "audio/20261225-duet-2026-12-25.mp3"
   },
   {
    "slug": "1225-4b690fe8-2026-12-24",
    "title": "[12月25日]朝のニュースまとめ【タチコマ】",
+   "series": "朝のニュースまとめ",
    "date": "2026-12-24",
    "dateLabel": "12/24",
    "duration": 606,
-   "file": "audio/1225-4b690fe8-2026-12-24.mp3",
-   "series": "朝のニュースまとめ"
+   "file": "audio/1225-4b690fe8-2026-12-24.mp3"
   },
   {
    "slug": "1225gem-507640be-2026-12-24",
    "title": "[12月25日]モーニング・デイリー・ブリーフィング【Gem】",
+   "series": "モーニング・デイリー・ブリーフィング",
    "date": "2026-12-24",
    "dateLabel": "12/24",
    "duration": 795,
-   "file": "audio/1225gem-507640be-2026-12-24.mp3",
-   "series": "モーニング・デイリー・ブリーフィング"
+   "file": "audio/1225gem-507640be-2026-12-24.mp3"
   },
   {
    "slug": "1225daily-niche-deep-dive-2997fpsgem-a79b092c-2026-12-24",
    "title": "[12月25日]Daily Niche Deep Dive 29.97fpsの謎【Gem】",
+   "series": "Daily Niche Deep Dive",
    "date": "2026-12-24",
    "dateLabel": "12/24",
    "duration": 552,
-   "file": "audio/1225daily-niche-deep-dive-2997fpsgem-a79b092c-2026-12-24.mp3",
-   "series": "Daily Niche Deep Dive"
+   "file": "audio/1225daily-niche-deep-dive-2997fpsgem-a79b092c-2026-12-24.mp3"
   },
   {
    "slug": "20261224-duet-2026-12-24",
    "title": "[12月24日]ニュースポッドキャスト Duet版【Due】",
+   "series": "Duet版",
    "date": "2026-12-24",
    "dateLabel": "12/24",
    "duration": 1242,
-   "file": "audio/20261224-duet-2026-12-24.mp3",
-   "series": "Duet版"
+   "file": "audio/20261224-duet-2026-12-24.mp3"
   },
   {
    "slug": "1224gem-58784339-2026-12-23",
    "title": "[12月24日]モーニング・デイリー・ブリーフィング【Gem】",
+   "series": "モーニング・デイリー・ブリーフィング",
    "date": "2026-12-23",
    "dateLabel": "12/23",
    "duration": 744,
-   "file": "audio/1224gem-58784339-2026-12-23.mp3",
-   "series": "モーニング・デイリー・ブリーフィング"
+   "file": "audio/1224gem-58784339-2026-12-23.mp3"
   },
   {
    "slug": "1224-53ad4a28-2026-12-23",
    "title": "[12月24日]朝のニュースまとめ【タチコマ】",
+   "series": "朝のニュースまとめ",
    "date": "2026-12-23",
    "dateLabel": "12/23",
    "duration": 521,
-   "file": "audio/1224-53ad4a28-2026-12-23.mp3",
-   "series": "朝のニュースまとめ"
+   "file": "audio/1224-53ad4a28-2026-12-23.mp3"
   },
   {
    "slug": "1224daily-niche-deep-dive-158llmgem-19aaebaa-2026-12-23",
    "title": "[12月24日]Daily Niche Deep Dive 1.58ビットLLM【Gem】",
+   "series": "Daily Niche Deep Dive",
    "date": "2026-12-23",
    "dateLabel": "12/23",
    "duration": 521,
-   "file": "audio/1224daily-niche-deep-dive-158llmgem-19aaebaa-2026-12-23.mp3",
-   "series": "Daily Niche Deep Dive"
+   "file": "audio/1224daily-niche-deep-dive-158llmgem-19aaebaa-2026-12-23.mp3"
   },
   {
    "slug": "20261223-duet-2026-12-23",
    "title": "[12月23日]ニュースポッドキャスト Duet版【Due】",
+   "series": "Duet版",
    "date": "2026-12-23",
    "dateLabel": "12/23",
    "duration": 1114,
-   "file": "audio/20261223-duet-2026-12-23.mp3",
-   "series": "Duet版"
+   "file": "audio/20261223-duet-2026-12-23.mp3"
   },
   {
    "slug": "1223-fbe8cd8d-2026-12-22",
    "title": "[12月23日]朝のニュースまとめ【タチコマ】",
+   "series": "朝のニュースまとめ",
    "date": "2026-12-22",
    "dateLabel": "12/22",
    "duration": 675,
-   "file": "audio/1223-fbe8cd8d-2026-12-22.mp3",
-   "series": "朝のニュースまとめ"
+   "file": "audio/1223-fbe8cd8d-2026-12-22.mp3"
   },
   {
    "slug": "1223gem-78e16df7-2026-12-22",
    "title": "[12月23日]モーニング・デイリー・ブリーフィング【Gem】",
+   "series": "モーニング・デイリー・ブリーフィング",
    "date": "2026-12-22",
    "dateLabel": "12/22",
    "duration": 791,
-   "file": "audio/1223gem-78e16df7-2026-12-22.mp3",
-   "series": "モーニング・デイリー・ブリーフィング"
+   "file": "audio/1223gem-78e16df7-2026-12-22.mp3"
   },
   {
    "slug": "1223daily-niche-deep-dive-gem-d4fc5ebf-2026-12-22",
    "title": "[12月23日]Daily Niche Deep Dive アクティブノイズキャンセリング【Gem】",
+   "series": "Daily Niche Deep Dive",
    "date": "2026-12-22",
    "dateLabel": "12/22",
    "duration": 478,
-   "file": "audio/1223daily-niche-deep-dive-gem-d4fc5ebf-2026-12-22.mp3",
-   "series": "Daily Niche Deep Dive"
+   "file": "audio/1223daily-niche-deep-dive-gem-d4fc5ebf-2026-12-22.mp3"
   },
   {
    "slug": "1222daily-niche-deep-dive-gem-2569700f-2026-12-22",
    "title": "[12月22日]Daily Niche Deep Dive サイドチャネル攻撃【Gem】",
+   "series": "Daily Niche Deep Dive",
    "date": "2026-12-22",
    "dateLabel": "12/22",
    "duration": 455,
-   "file": "audio/1222daily-niche-deep-dive-gem-2569700f-2026-12-22.mp3",
-   "series": "Daily Niche Deep Dive"
+   "file": "audio/1222daily-niche-deep-dive-gem-2569700f-2026-12-22.mp3"
   },
   {
    "slug": "20261222-duet-2026-12-22",
    "title": "[12月22日]ニュースポッドキャスト Duet版【Due】",
+   "series": "Duet版",
    "date": "2026-12-22",
    "dateLabel": "12/22",
    "duration": 1090,
-   "file": "audio/20261222-duet-2026-12-22.mp3",
-   "series": "Duet版"
+   "file": "audio/20261222-duet-2026-12-22.mp3"
   },
   {
    "slug": "1222-a06dfea5-2026-12-21",
    "title": "[12月22日]朝のニュースまとめ【タチコマ】",
+   "series": "朝のニュースまとめ",
    "date": "2026-12-21",
    "dateLabel": "12/21",
    "duration": 616,
-   "file": "audio/1222-a06dfea5-2026-12-21.mp3",
-   "series": "朝のニュースまとめ"
+   "file": "audio/1222-a06dfea5-2026-12-21.mp3"
   },
   {
    "slug": "1221gem-b2e86bd8-2026-12-21",
    "title": "[12月22日]モーニング・デイリー・ブリーフィング【Gem】",
+   "series": "モーニング・デイリー・ブリーフィング",
    "date": "2026-12-21",
    "dateLabel": "12/21",
    "duration": 794,
-   "file": "audio/1221gem-b2e86bd8-2026-12-21.mp3",
-   "series": "モーニング・デイリー・ブリーフィング"
+   "file": "audio/1221gem-b2e86bd8-2026-12-21.mp3"
   },
   {
    "slug": "daily-niche-deep-dive1221crdt-7169ad55-2026-12-21",
    "title": "[12月21日]Daily Niche Deep Dive CRDTとローカルファースト【Gem】",
+   "series": "Daily Niche Deep Dive",
    "date": "2026-12-21",
    "dateLabel": "12/21",
    "duration": 477,
-   "file": "audio/daily-niche-deep-dive1221crdt-7169ad55-2026-12-21.mp3",
-   "series": "Daily Niche Deep Dive"
+   "file": "audio/daily-niche-deep-dive1221crdt-7169ad55-2026-12-21.mp3"
   },
   {
    "slug": "20261221-duet-2026-12-21",
    "title": "[12月21日]ニュースポッドキャスト Duet版【Due】",
+   "series": "Duet版",
    "date": "2026-12-21",
    "dateLabel": "12/21",
    "duration": 1344,
-   "file": "audio/20261221-duet-2026-12-21.mp3",
-   "series": "Duet版"
+   "file": "audio/20261221-duet-2026-12-21.mp3"
   },
   {
    "slug": "20261220-cb523f68-2026-12-20",
    "title": "[12月21日]朝のニュースまとめ【タチコマ】",
+   "series": "朝のニュースまとめ",
    "date": "2026-12-20",
    "dateLabel": "12/20",
    "duration": 689,
-   "file": "audio/20261220-cb523f68-2026-12-20.mp3",
-   "series": "朝のニュースまとめ"
+   "file": "audio/20261220-cb523f68-2026-12-20.mp3"
   },
   {
    "slug": "20261221-3a57e460-2026-12-20",
    "title": "[12月21日]モーニング・デイリー・ブリーフィング【Gem】",
+   "series": "モーニング・デイリー・ブリーフィング",
    "date": "2026-12-20",
    "dateLabel": "12/20",
    "duration": 773,
-   "file": "audio/20261221-3a57e460-2026-12-20.mp3",
-   "series": "モーニング・デイリー・ブリーフィング"
+   "file": "audio/20261221-3a57e460-2026-12-20.mp3"
   },
   {
    "slug": "daily-niche-deep-dive1220newton-messagepadarm-16a65743-2026-12-20",
    "title": "[12月20日]Daily Niche Deep Dive Newton MessagePadとARM誕生【Gem】",
+   "series": "Daily Niche Deep Dive",
    "date": "2026-12-20",
    "dateLabel": "12/20",
    "duration": 460,
-   "file": "audio/daily-niche-deep-dive1220newton-messagepadarm-16a65743-2026-12-20.mp3",
-   "series": "Daily Niche Deep Dive"
+   "file": "audio/daily-niche-deep-dive1220newton-messagepadarm-16a65743-2026-12-20.mp3"
   },
   {
    "slug": "20261220-duet-2026-12-20",
    "title": "[12月20日]ニュースポッドキャスト Duet版【Due】",
+   "series": "Duet版",
    "date": "2026-12-20",
    "dateLabel": "12/20",
    "duration": 1117,
-   "file": "audio/20261220-duet-2026-12-20.mp3",
-   "series": "Duet版"
+   "file": "audio/20261220-duet-2026-12-20.mp3"
   },
   {
    "slug": "20261219-cfc98bd7-2026-12-19",
    "title": "[12月20日]朝のニュースまとめ【タチコマ】",
+   "series": "朝のニュースまとめ",
    "date": "2026-12-19",
    "dateLabel": "12/19",
    "duration": 655,
-   "file": "audio/20261219-cfc98bd7-2026-12-19.mp3",
-   "series": "朝のニュースまとめ"
+   "file": "audio/20261219-cfc98bd7-2026-12-19.mp3"
   },
   {
    "slug": "20261220-1b9b3053-2026-12-19",
    "title": "[12月20日]モーニング・デイリー・ブリーフィング【Gem】",
+   "series": "モーニング・デイリー・ブリーフィング",
    "date": "2026-12-19",
    "dateLabel": "12/19",
    "duration": 899,
-   "file": "audio/20261220-1b9b3053-2026-12-19.mp3",
-   "series": "モーニング・デイリー・ブリーフィング"
+   "file": "audio/20261220-1b9b3053-2026-12-19.mp3"
   },
   {
    "slug": "daily-niche-deep-dive1219nand-4d0f36be-2026-12-19",
    "title": "[12月19日]Daily Niche Deep Dive NANDフラッシュメモリと量子トンネル効果【Gem】",
+   "series": "Daily Niche Deep Dive",
    "date": "2026-12-19",
    "dateLabel": "12/19",
    "duration": 463,
-   "file": "audio/daily-niche-deep-dive1219nand-4d0f36be-2026-12-19.mp3",
-   "series": "Daily Niche Deep Dive"
+   "file": "audio/daily-niche-deep-dive1219nand-4d0f36be-2026-12-19.mp3"
   },
   {
    "slug": "20261219-duet-2026-12-19",
    "title": "[12月19日]ニュースポッドキャスト Duet版【Due】",
+   "series": "Duet版",
    "date": "2026-12-19",
    "dateLabel": "12/19",
    "duration": 1047,
-   "file": "audio/20261219-duet-2026-12-19.mp3",
-   "series": "Duet版"
+   "file": "audio/20261219-duet-2026-12-19.mp3"
   }
  ]
 }
