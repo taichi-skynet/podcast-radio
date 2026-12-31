@@ -1,7 +1,16 @@
 {
- "generatedAt": "2027-01-01T03:27:37.193076+09:00",
+ "generatedAt": "2027-01-01T05:38:31.992861+09:00",
  "pageVersion": "layout-20261226-3",
  "episodes": [
+  {
+   "slug": "11daily-niche-deep-dive-5-project-silicagem-e438f591-2026-12-31",
+   "title": "[1月1日]Daily Niche Deep Dive 5次元光記録 Project Silica【Gem】",
+   "series": "Daily Niche Deep Dive",
+   "date": "2026-12-31",
+   "dateLabel": "12/31",
+   "duration": 468,
+   "file": "audio/11daily-niche-deep-dive-5-project-silicagem-e438f591-2026-12-31.mp3"
+  },
   {
    "slug": "20261231-duet-2026-12-31",
    "title": "[12月31日]ニュースポッドキャスト Duet版【Due】",
@@ -262,15 +271,6 @@
    "dateLabel": "12/24",
    "duration": 1242,
    "file": "audio/20261224-duet-2026-12-24.mp3"
-  },
-  {
-   "slug": "1224gem-58784339-2026-12-23",
-   "title": "[12月24日]モーニング・デイリー・ブリーフィング【Gem】",
-   "series": "モーニング・デイリー・ブリーフィング",
-   "date": "2026-12-23",
-   "dateLabel": "12/23",
-   "duration": 744,
-   "file": "audio/1224gem-58784339-2026-12-23.mp3"
   }
  ]
 }
