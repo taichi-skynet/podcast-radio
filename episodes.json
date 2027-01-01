@@ -1,7 +1,16 @@
 {
- "generatedAt": "2027-01-02T03:27:46.987896+09:00",
+ "generatedAt": "2027-01-02T05:02:25.027035+09:00",
  "pageVersion": "layout-20261226-3",
  "episodes": [
+  {
+   "slug": "12daily-niche-deep-dive-utf-8gem-3d6cba6f-2027-01-01",
+   "title": "[1月2日]Daily Niche Deep Dive UTF-8【Gem】",
+   "series": "Daily Niche Deep Dive",
+   "date": "2027-01-01",
+   "dateLabel": "01/01",
+   "duration": 499,
+   "file": "audio/12daily-niche-deep-dive-utf-8gem-3d6cba6f-2027-01-01.mp3"
+  },
   {
    "slug": "20270101-duet-2027-01-01",
    "title": "[1月1日]ニュースポッドキャスト Duet版【Due】",
@@ -262,15 +271,6 @@
    "dateLabel": "12/25",
    "duration": 1253,
    "file": "audio/20261225-duet-2026-12-25.mp3"
-  },
-  {
-   "slug": "1225-4b690fe8-2026-12-24",
-   "title": "[12月25日]朝のニュースまとめ【タチコマ】",
-   "series": "朝のニュースまとめ",
-   "date": "2026-12-24",
-   "dateLabel": "12/24",
-   "duration": 606,
-   "file": "audio/1225-4b690fe8-2026-12-24.mp3"
   }
  ]
 }
