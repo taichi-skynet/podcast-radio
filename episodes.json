@@ -1,7 +1,34 @@
 {
- "generatedAt": "2027-01-02T05:02:25.027035+09:00",
+ "generatedAt": "2027-01-02T06:43:15.579015+09:00",
  "pageVersion": "layout-20261226-3",
  "episodes": [
+  {
+   "slug": "20270102-duet-2027-01-02",
+   "title": "[1月2日]ニュースポッドキャスト Duet版【Due】",
+   "series": "Duet版",
+   "date": "2027-01-02",
+   "dateLabel": "01/02",
+   "duration": 1063,
+   "file": "audio/20270102-duet-2027-01-02.mp3"
+  },
+  {
+   "slug": "12gem-96289f22-2027-01-01",
+   "title": "[1月2日]モーニング・デイリー・ブリーフィング【Gem】",
+   "series": "モーニング・デイリー・ブリーフィング",
+   "date": "2027-01-01",
+   "dateLabel": "01/01",
+   "duration": 750,
+   "file": "audio/12gem-96289f22-2027-01-01.mp3"
+  },
+  {
+   "slug": "12-a52f540c-2027-01-01",
+   "title": "[1月2日]朝のニュースまとめ【タチコマ】",
+   "series": "朝のニュースまとめ",
+   "date": "2027-01-01",
+   "dateLabel": "01/01",
+   "duration": 620,
+   "file": "audio/12-a52f540c-2027-01-01.mp3"
+  },
   {
    "slug": "12daily-niche-deep-dive-utf-8gem-3d6cba6f-2027-01-01",
    "title": "[1月2日]Daily Niche Deep Dive UTF-8【Gem】",
@@ -244,33 +271,6 @@
    "dateLabel": "12/25",
    "duration": 832,
    "file": "audio/1226gem-73d3955f-2026-12-25.mp3"
-  },
-  {
-   "slug": "1226-381a2f55-2026-12-25",
-   "title": "[12月26日]朝のニュースまとめ【タチコマ】",
-   "series": "朝のニュースまとめ",
-   "date": "2026-12-25",
-   "dateLabel": "12/25",
-   "duration": 532,
-   "file": "audio/1226-381a2f55-2026-12-25.mp3"
-  },
-  {
-   "slug": "1226daily-niche-deep-dive-gem-1fc4acb1-2026-12-25",
-   "title": "[12月26日]Daily Niche Deep Dive 宇宙線ソフトエラー【Gem】",
-   "series": "Daily Niche Deep Dive",
-   "date": "2026-12-25",
-   "dateLabel": "12/25",
-   "duration": 411,
-   "file": "audio/1226daily-niche-deep-dive-gem-1fc4acb1-2026-12-25.mp3"
-  },
-  {
-   "slug": "20261225-duet-2026-12-25",
-   "title": "[12月25日]ニュースポッドキャスト Duet版【Due】",
-   "series": "Duet版",
-   "date": "2026-12-25",
-   "dateLabel": "12/25",
-   "duration": 1253,
-   "file": "audio/20261225-duet-2026-12-25.mp3"
   }
  ]
 }
